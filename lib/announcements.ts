@@ -123,8 +123,8 @@ export const siteAnnouncements: SiteAnnouncement[] = [
   },
   {
     id: "amazon-drone-deliveries",
-    title: "Amazon drone deliveries and noise inquiries",
-    postedDate: "2026-11-11",
+    title: "Amazon drone deliveries: airport no-fly zone and flight-path changes",
+    postedDate: "2026-11-23",
     text: kmanUpdates[5].text,
     sources: kmanUpdates[5].sources,
   },

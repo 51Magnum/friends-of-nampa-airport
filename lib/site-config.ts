@@ -241,7 +241,7 @@ export const kmanUpdates: AnnouncementItem[] = [
     ],
   },
   {
-    text: "Amazon Prime Air drone deliveries, which began October 30, 2026, operate from a fulfillment center on Franklin Road, not from Nampa Municipal Airport. During the city's May 2026 permit review, the Airport Commission raised concerns about airspace coordination and safety, and Amazon said the flights cannot conflict with the airport's airspace. After the service started, Nampa received about 20 to 25 inquiries from residents about drone noise; the city is reviewing whether operations comply with the conditional-use permit, and Amazon has said it is evaluating possible flight-path changes.",
+    text: "Amazon Prime Air drone deliveries, which began October 30, 2026, operate from a fulfillment center on Franklin Road, not from Nampa Municipal Airport. According to documents filed with the city, Amazon's drones will not fly within a no-fly zone around the airport that extends 1 nautical mile from each side of the runway and 2.5 nautical miles beyond each end. During the city's May 2026 permit review, the Airport Commission raised concerns about airspace coordination and safety. After the service started, Nampa received 20 to 25 complaints from residents in about two weeks and requested flight data. Amazon told the city that its November 2–8 data shows it is operating within its permit, averaging about 350 flights a day, and said it will soon adjust flight patterns to reduce the concentration of flights over certain areas. Separately, a paramotor pilot told Idaho News 6 that an Amazon drone passed over his wing while he was landing; Amazon said its drones can detect and avoid aircraft, including paragliders without transponders.",
     sources: [
       {
         label: "KTVB, October 30, 2026",
@@ -262,6 +262,14 @@ export const kmanUpdates: AnnouncementItem[] = [
       {
         label: "KTVB, November 11, 2026",
         href: "https://www.ktvb.com/article/news/local/idaho/amazon-adjust-drone-delivery-flight-paths-nearby-residents-complain-constant-buzz/277-18b1d67c-722f-4723-a237-6be86824680c",
+      },
+      {
+        label: "BoiseDev, November 17, 2026",
+        href: "https://boisedev.com/news/2026/11/17/amazon-drone-data-shows-one-area-seeing-dozens-of-drones-pass-nearby-each-day/",
+      },
+      {
+        label: "Idaho News 6 (KIVI), November 18, 2026",
+        href: "https://www.kivitv.com/nampa/amazon-changing-drone-flight-paths-in-canyon-county-after-noise-complaints-near-miss-reports",
       },
       {
         label: "City of Nampa, Drone Delivery",

@@ -184,8 +184,8 @@ describe("site announcements on November 21, 2026", () => {
       [
         "city-hangar-waitlist",
         "pz-crosscreek",
-        "aaron-bear-thanks",
         "amazon-drone-deliveries",
+        "aaron-bear-thanks",
         "epa-settlement-comment",
       ],
     );
