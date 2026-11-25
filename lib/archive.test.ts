@@ -28,7 +28,7 @@ describe("archive entries", () => {
     );
   });
 
-  it("lists past events newest first and keeps the Crosscreek hearing until Nov. 25", () => {
+  it("archives the Nov. 24 Crosscreek hearing event on Nov. 25, but keeps the result announcement current", () => {
     const nov21 = atDenver("2026-11-21T08:00:00");
     expect(archivedEventEntries(nov21).map((entry) => entry.id)).toEqual([
       "asap-workshop-2026-11-19",
@@ -38,14 +38,15 @@ describe("archive entries", () => {
     expect(archivedAnchorIds(nov21)).not.toContain("pz-2026-11-24");
 
     const nov25 = atDenver("2026-11-25T00:00:00");
-    expect(archivedAnnouncementEntries(nov25).map((entry) => entry.id)[0]).toBe(
+    expect(archivedAnnouncementEntries(nov25).map((entry) => entry.id)).not.toContain(
       "pz-crosscreek",
     );
     expect(archivedEventEntries(nov25).map((entry) => entry.id)[0]).toBe(
       "pz-2026-11-24",
     );
     expect(archivedAnchorIds(nov25)).toEqual(
-      expect.arrayContaining(["pz-crosscreek", "pz-2026-11-24", "asap-workshop"]),
+      expect.arrayContaining(["pz-2026-11-24", "asap-workshop"]),
     );
+    expect(archivedAnchorIds(nov25)).not.toContain("pz-crosscreek");
   });
 });

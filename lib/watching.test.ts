@@ -51,9 +51,9 @@ describe("watchingItems", () => {
     );
   });
 
-  it("treats Crosscreek as the November 24 Victory Road P&Z item", () => {
+  it("records the Nov. 24 Crosscreek denial recommendation and waits on a Council date", () => {
     const item = watchingItems.find((entry) => entry.id === "crosscreek");
-    const nextItem = upcomingEvents.find(
+    const pastHearing = upcomingEvents.find(
       (event) => event.id === "pz-2026-11-24",
     );
 
@@ -64,26 +64,32 @@ describe("watchingItems", () => {
     expect(item?.whyItMatters).toMatch(/52 acres/);
     expect(item?.whyItMatters).toMatch(/RS-4/);
     expect(item?.whyItMatters).toMatch(/1,000-foot/);
-    expect(item?.nextDate).toBe("2026-11-24");
-    expect(item?.status).toMatch(/recommendation to City Council/i);
-    expect(item?.howToWeighIn).toMatch(/Nov\. 18/);
-    expect(item?.howToWeighIn).toMatch(/has passed/);
-    expect(item?.howToWeighIn).toMatch(/PZall@cityofnampa\.us/);
-    expect(item?.howToWeighIn).toMatch(/Nov\. 24, noon MST/);
+    expect(item?.whyItMatters).toMatch(/recommended denial/);
+    expect(item?.whyItMatters).toMatch(/7–1/);
+    expect(item?.whyItMatters).toMatch(/City Council/);
+    expect(item?.nextDate).toBeUndefined();
+    expect(item?.nextDateLabel).toBeUndefined();
+    expect(item?.status).toMatch(/recommended denial/i);
+    expect(item?.status).toMatch(/7–1/);
+    expect(item?.status).toMatch(/City Council date not yet posted/i);
+    expect(item?.howToWeighIn).toMatch(/has not been posted/);
+    expect(item?.howToWeighIn).not.toMatch(/Nov\. 18/);
+    expect(item?.howToWeighIn).not.toMatch(/PZall@cityofnampa\.us/);
     expect(item?.sources.map((source) => source.href)).toEqual(
       expect.arrayContaining([
         "#pz-crosscreek",
-        "#pz-2026-11-24",
+        "https://www.youtube.com/watch?v=ts1xKNIvMJU",
         "https://nampa.primegov.com/Portal/Meeting?meetingTemplateId=10512",
         "https://www.cityofnampa.us/1433/Upcoming-Public-Hearings",
-        "https://www.cityofnampa.us/1616/Public-Comment",
-        "https://www.cityofnampa.us/1722/Public-Hearings---the-Basics",
-        "https://nampa.primegov.com/public/portal",
       ]),
     );
+    expect(item?.sources.map((source) => source.href)).not.toContain(
+      "#pz-2026-11-24",
+    );
 
-    expect(nextItem?.title).toBe("P&Z: Crosscreek annexation (Victory Rd)");
-    expect(nextItem?.date).toBe("2026-11-24");
+    expect(pastHearing?.title).toBe("P&Z: Crosscreek annexation (Victory Rd)");
+    expect(pastHearing?.date).toBe("2026-11-24");
+    expect(pastHearing?.note).toMatch(/recommended denial, 7–1/);
 
     expect(item?.letter?.title).toBe("FAA letter (Nov. 13, 2026)");
     expect(item?.letter?.summary).toMatch(/does not issue advance clearances/i);

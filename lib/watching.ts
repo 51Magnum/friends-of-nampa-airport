@@ -56,14 +56,12 @@ export const watchingItems: WatchingItem[] = [
   {
     id: "crosscreek",
     title: "Crosscreek annexation",
-    status: "Planning & Zoning public hearing Tuesday, Nov. 24; recommendation to City Council",
+    status:
+      "Planning & Zoning recommended denial, 7–1, on Nov. 24; City Council date not yet posted",
     whyItMatters:
-      "Annexation and zoning of about 52 acres to RS-4 at Victory Road (ANN-00373-2026), filed September 3, 2026. The city’s hearing notice describes up to 169 single-family homes with a proposed 1,000-foot aviation-compatible buffer from the Nampa airport runway. The city’s Future Land Use Map designates the site as Industrial; the staff report describes a provision to stretch Medium Density Residential from the south. This is the same November 24 Planning & Zoning item listed under What’s next.",
-    nextDate: "2026-11-24",
-    nextDateLabel:
-      "Next: Tuesday, Nov. 24, 2026, 6:00 p.m. MST, Council Chambers, 411 3rd Street South",
+      "Annexation and zoning of about 52 acres to RS-4 at Victory Road (ANN-00373-2026), filed September 3, 2026, for up to 169 single-family homes with a proposed 1,000-foot aviation-compatible buffer from the Nampa airport runway. The city’s Future Land Use Map designates the site as Industrial. On November 24, 2026, the Planning & Zoning Commission recommended denial by a 7–1 vote. That recommendation now goes to City Council, which makes the final decision on annexation and zoning.",
     howToWeighIn:
-      "The Wednesday, Nov. 18, noon MST deadline to have written comments included in the staff report has passed. Comments sent after that are still forwarded to the Commission and posted for the public record. Portal comments are accepted until Tuesday, Nov. 24, noon MST. You can also email PZall@cityofnampa.us, or sign up to speak at the hearing (typically 3 minutes).",
+      "A City Council hearing date has not been posted. Check the city’s upcoming public hearings page, and we will update this card when a date is published. The official November 24 Planning & Zoning recording is linked below.",
     letter: {
       title: "FAA letter (Nov. 13, 2026)",
       summary:
@@ -81,8 +79,8 @@ export const watchingItems: WatchingItem[] = [
         href: "#pz-crosscreek",
       },
       {
-        label: "What’s next listing",
-        href: "#pz-2026-11-24",
+        label: "Meeting recording (Nov. 24, 2026)",
+        href: "https://www.youtube.com/watch?v=ts1xKNIvMJU",
       },
       {
         label: "City agenda and packet",
@@ -91,18 +89,6 @@ export const watchingItems: WatchingItem[] = [
       {
         label: "City public hearings",
         href: "https://www.cityofnampa.us/1433/Upcoming-Public-Hearings",
-      },
-      {
-        label: "Public comment",
-        href: "https://www.cityofnampa.us/1616/Public-Comment",
-      },
-      {
-        label: "Hearing basics",
-        href: "https://www.cityofnampa.us/1722/Public-Hearings---the-Basics",
-      },
-      {
-        label: "Meeting portal",
-        href: "https://nampa.primegov.com/public/portal",
       },
     ],
     verified: true,

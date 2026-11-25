@@ -157,15 +157,16 @@ describe("announcement archive rules", () => {
 describe("site announcements on November 21, 2026", () => {
   const now = atDenver("2026-11-21T08:00:00");
 
-  it("keeps the Crosscreek hearing on the homepage until the day after Nov. 24", () => {
+  it("keeps the Crosscreek result on the homepage for 30 days after Nov. 25", () => {
     const pz = siteAnnouncements.find((item) => item.id === "pz-crosscreek");
-    expect(pz?.eventDate).toBe("2026-11-24");
-    expect(pz?.postedDate).toBe("2026-11-21");
-    expect(idsOn("2026-11-21T08:00:00")).toContain("pz-crosscreek");
-    expect(idsOn("2026-11-24T23:59:00")).toContain("pz-crosscreek");
-    expect(idsOn("2026-11-25T00:00:00")).not.toContain("pz-crosscreek");
+    expect(pz?.eventDate).toBeUndefined();
+    expect(pz?.postedDate).toBe("2026-11-25");
+    expect(announcementArchiveOn(pz!)).toBe("2026-12-25");
+    expect(idsOn("2026-11-25T00:00:00")).toContain("pz-crosscreek");
+    expect(idsOn("2026-12-24T23:59:00")).toContain("pz-crosscreek");
+    expect(idsOn("2026-12-25T00:00:00")).not.toContain("pz-crosscreek");
     expect(
-      archivedAnnouncementIds(siteAnnouncements, atDenver("2026-11-25T00:00:00")),
+      archivedAnnouncementIds(siteAnnouncements, atDenver("2026-12-25T00:00:00")),
     ).toContain("pz-crosscreek");
   });
 

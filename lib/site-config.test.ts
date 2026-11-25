@@ -90,7 +90,7 @@ describe("asapWorkshopNews", () => {
 
 
 describe("pzCrosscreekNews", () => {
-  it("states the Nov. 24 hearing facts and official participation links", () => {
+  it("states the Nov. 24 recommendation and next-step facts", () => {
     const body = [
       ...pzCrosscreekNews.paragraphs,
       ...pzCrosscreekNews.closingParagraphs,
@@ -98,33 +98,34 @@ describe("pzCrosscreekNews", () => {
 
     expect(pzCrosscreekNews.id).toBe("pz-crosscreek");
     expect(pzCrosscreekNews.title).toMatch(/Crosscreek/);
-    expect(pzCrosscreekNews.title).toMatch(/Nov\. 24/);
-    expect(body).toMatch(/6:00 p\.m\. MST/);
-    expect(body).toMatch(/411 Third Street South/);
+    expect(pzCrosscreekNews.title).toMatch(/7–1/);
+    expect(pzCrosscreekNews.title).toMatch(/denial/i);
+    expect(body).toMatch(/November 24, 2026/);
     expect(body).toMatch(/ANN-00373-2026/);
-    expect(body).toMatch(/recommendation to City Council/);
-    expect(body).toMatch(/12:00 noon MST on Tuesday, November 24/);
-    expect(body).toMatch(/pzall@cityofnampa\.us/);
+    expect(body).toMatch(/7–1/);
+    expect(body).toMatch(/recommended denial/);
+    expect(body).toMatch(/City Council makes the final decision/);
+    expect(body).toMatch(/hearing date has not been posted/i);
+    expect(body).not.toMatch(/12:00 noon MST on Tuesday, November 24/);
+    expect(body).not.toMatch(/pzall@cityofnampa\.us/);
     expect(body.toLowerCase()).not.toMatch(/shane/);
     expect(body.toLowerCase()).not.toMatch(/mueller/);
     expect(body.toLowerCase()).not.toMatch(/watkins/);
     expect(pzCrosscreekNews.sources.map((source) => source.href)).toEqual([
+      "https://www.youtube.com/watch?v=ts1xKNIvMJU",
       "https://nampa.primegov.com/Portal/Meeting?meetingTemplateId=10512",
       "https://www.cityofnampa.us/1433/Upcoming-Public-Hearings",
-      "https://www.cityofnampa.us/1616/Public-Comment",
-      "https://www.cityofnampa.us/1722/Public-Hearings---the-Basics",
-      "https://www.youtube.com/@cityofnampapublicmeetings",
       "/docs/faa-helena-crosscreek-2026-11-13.pdf",
       "/docs/itd-aeronautics-crosscreek-2026-11-20.pdf",
     ]);
     expect(body).toMatch(/November 20, 2026/);
-    expect(body).toMatch(/staff report is in the City’s official agenda and packet/);
+    expect(body).toMatch(/findings listed in the staff report/);
     expect(pzCrosscreekNews.stand.label).toBe("Where FoNA stands");
     expect(pzCrosscreekNews.stand.text).toBe(
       "Friends of Nampa Airport supports growth that works with the airport, and we oppose land development that is not compatible with the Airport Specific Area Plan (ASAP).",
     );
     expect(pzCrosscreekNews.signupCallout).toEqual(announcementSignupCallout);
-    expect(pzCrosscreekNews.postedDate).toBe("2026-11-21");
-    expect(pzCrosscreekNews.eventDate).toBe("2026-11-24");
+    expect(pzCrosscreekNews.postedDate).toBe("2026-11-25");
+    expect("eventDate" in pzCrosscreekNews).toBe(false);
   });
 });

@@ -75,7 +75,7 @@ export const upcomingEvents: UpcomingEvent[] = [
     location: "Council Chambers, City Hall, 411 Third Street South",
     href: "https://nampa.primegov.com/Portal/Meeting?meetingTemplateId=10512",
     sourceLabel: "City agenda",
-    note: "Public hearing on ANN-00373-2026, Crosscreek annexation and RS-4 zoning with a development agreement at 0 E Victory Road. The Commission will make a recommendation to City Council. Livestream: https://www.youtube.com/@cityofnampapublicmeetings",
+    note: "Public hearing on ANN-00373-2026, Crosscreek annexation and RS-4 zoning with a development agreement at 0 E Victory Road. The Commission recommended denial, 7–1, on November 24, 2026. The recommendation goes to City Council; a Council hearing date has not been posted. Recording: https://www.youtube.com/watch?v=ts1xKNIvMJU",
   },
   {
     id: "warhawk-winterfest-2026-11-28",
