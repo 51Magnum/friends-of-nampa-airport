@@ -1,7 +1,9 @@
 import {
+  announcementSignupCallout,
   asapWorkshopNews,
   kmanUpdates,
   pzCrosscreekNews,
+  siteConfig,
   type CitationLink,
 } from "./site-config";
 import { addCalendarDays, denverDateString } from "./dates";
@@ -58,6 +60,19 @@ export type SiteAnnouncement = {
  * meetings, expires or pinned to override the default archive rules.
  */
 export const siteAnnouncements: SiteAnnouncement[] = [
+  {
+    id: "first-meeting-2026-12-30",
+    title: "First Friends of Nampa Airport meeting: Wednesday, December 30",
+    postedDate: "2026-12-07",
+    eventDate: "2026-12-30",
+    paragraphs: [
+      "Friends of Nampa Airport will hold its first public meeting on Wednesday, December 30, 2026, at 7:00 p.m. MST. The location will be announced soon.",
+      "Topics will include the Braeburn Creek development, which goes to the Nampa City Council on January 4, and the Crosscreek project. Pilots, hangar tenants, airport users, and anyone who cares about the airport are welcome.",
+      `Please RSVP to ${siteConfig.contactEmail}. If you have a suggestion for where we could hold the meeting, let us know at the same address.`,
+    ],
+    sources: [],
+    signupCallout: announcementSignupCallout,
+  },
   {
     id: pzCrosscreekNews.id,
     title: pzCrosscreekNews.title,
@@ -118,14 +133,6 @@ export const siteAnnouncements: SiteAnnouncement[] = [
     sources: kmanUpdates[3].sources,
   },
   {
-    id: "city-hangar-waitlist",
-    title: "City T-hangar wait list",
-    postedDate: "2026-11-13",
-    text: kmanUpdates[4].text,
-    sources: kmanUpdates[4].sources,
-    pinned: true,
-  },
-  {
     id: "amazon-drone-deliveries",
     title:
       "Amazon drone deliveries: airport no-fly zone and flight-path changes",
@@ -180,10 +187,6 @@ function sortCurrentAnnouncements(
   items: SiteAnnouncement[],
 ): SiteAnnouncement[] {
   return items.slice().sort((a, b) => {
-    // Updated items go to the top, ahead of pinned items, newest update first.
-    if (Boolean(a.updatedDate) !== Boolean(b.updatedDate)) {
-      return a.updatedDate ? -1 : 1;
-    }
     if (Boolean(a.pinned) !== Boolean(b.pinned)) {
       return a.pinned ? -1 : 1;
     }

@@ -183,11 +183,25 @@ export default function Home() {
           <div className="rounded-2xl border border-amber-bright/40 bg-amber-soft p-6 shadow-sm sm:p-8">
             <p className="leading-7 text-ink">
               <strong className="font-semibold text-navy">First meeting:</strong>{" "}
-              {[
-                siteConfig.firstMeeting.date,
-                siteConfig.firstMeeting.venue,
-                siteConfig.firstMeeting.time,
-              ].some(isUnresolvedPlaceholder) ? (
+              {!isUnresolvedPlaceholder(siteConfig.firstMeeting.date) &&
+              !isUnresolvedPlaceholder(siteConfig.firstMeeting.time) &&
+              isUnresolvedPlaceholder(siteConfig.firstMeeting.venue) ? (
+                <>
+                  {siteConfig.firstMeeting.date}, {siteConfig.firstMeeting.time}.
+                  Location to be announced soon. Please RSVP to{" "}
+                  <a
+                    href={`mailto:${siteConfig.contactEmail}`}
+                    className="font-medium text-sky underline underline-offset-2 hover:text-navy"
+                  >
+                    {siteConfig.contactEmail}
+                  </a>
+                  , and let us know if you have a suggestion for where to meet.
+                </>
+              ) : [
+                  siteConfig.firstMeeting.date,
+                  siteConfig.firstMeeting.venue,
+                  siteConfig.firstMeeting.time,
+                ].some(isUnresolvedPlaceholder) ? (
                 <>
                   Date, time, and place to be announced.{" "}
                   <a

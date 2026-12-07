@@ -177,12 +177,12 @@ describe("site announcements on November 21, 2026", () => {
     );
   });
 
-  it("shows at most five current items, updated first, then pinned, then newest", () => {
+  it("shows at most five current items, newest first", () => {
     expect(
       currentAnnouncements(siteAnnouncements, now).map((item) => item.id),
     ).toEqual([
+      "first-meeting-2026-12-30",
       "amazon-drone-deliveries",
-      "city-hangar-waitlist",
       "pz-crosscreek",
       "aaron-bear-thanks",
       "epa-settlement-comment",
@@ -227,15 +227,8 @@ describe("site announcements on November 21, 2026", () => {
 });
 
 describe("updated announcements", () => {
-  it("moves an updated item to the top, ahead of pinned items", () => {
+  it("sorts an updated item by its update date", () => {
     const items: SiteAnnouncement[] = [
-      {
-        id: "pinned",
-        title: "Pinned",
-        postedDate: "2026-11-13",
-        pinned: true,
-        sources: [],
-      },
       { id: "newer", title: "Newer", postedDate: "2026-11-25", sources: [] },
       {
         id: "updated",
@@ -249,7 +242,7 @@ describe("updated announcements", () => {
       items,
       new Date("2026-12-07T20:00:00Z"),
     ).map((i) => i.id);
-    expect(ids).toEqual(["updated", "pinned", "newer"]);
+    expect(ids).toEqual(["updated", "newer"]);
   });
 
   it("restarts the 30-day archive clock from the update date", () => {
@@ -261,5 +254,17 @@ describe("updated announcements", () => {
       sources: [],
     };
     expect(announcementArchiveOn(item)).toBe("2027-01-06");
+  });
+
+  it("shows the first meeting, then the drone update, at the top on December 7", () => {
+    const ids = currentAnnouncements(
+      siteAnnouncements,
+      new Date("2026-12-07T21:00:00Z"),
+    ).map((i) => i.id);
+    expect(ids.slice(0, 2)).toEqual([
+      "first-meeting-2026-12-30",
+      "amazon-drone-deliveries",
+    ]);
+    expect(ids).not.toContain("city-hangar-waitlist");
   });
 });

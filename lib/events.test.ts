@@ -95,8 +95,8 @@ describe("isUpcomingEvent and visibleUpcomingEvents", () => {
     expect(afterWinterfest).toEqual([
       "warhawk-kilroy-2026-12-01",
       "airport-commission-2026-12-14",
+      "fona-first-meeting-2026-12-30",
       "airport-commission-2027-01-11",
-      "airport-commission-2027-02-08",
     ]);
   });
 
@@ -151,6 +151,7 @@ describe("upcoming event data", () => {
       "warhawk-winterfest-2026-11-28",
       "warhawk-kilroy-2026-12-01",
       "airport-commission-2026-12-14",
+      "fona-first-meeting-2026-12-30",
       "airport-commission-2027-01-11",
       "airport-commission-2027-02-08",
       "warhawk-homeschool-2027-02-10",

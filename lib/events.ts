@@ -108,6 +108,16 @@ export const upcomingEvents: UpcomingEvent[] = [
     sourceLabel: "Airport Commission",
   },
   {
+    id: "fona-first-meeting-2026-12-30",
+    title: "Friends of Nampa Airport first meeting",
+    kind: "Friends of Nampa Airport",
+    date: "2026-12-30",
+    time: "7:00 p.m. MST",
+    location: "Location to be announced",
+    href: "https://www.friendsofnampaairport.org/#meetings",
+    sourceLabel: "Meeting details",
+  },
+  {
     id: "airport-commission-2027-01-11",
     title: "Airport Commission meeting",
     kind: "Airport Commission",
@@ -182,7 +192,9 @@ export function upcomingDatedEvents(
   events: UpcomingEvent[] = upcomingEvents,
   now: Date = new Date(),
 ): UpcomingEvent[] {
-  return events.filter((event) => isUpcomingEvent(event, now)).sort(byDateThenId);
+  return events
+    .filter((event) => isUpcomingEvent(event, now))
+    .sort(byDateThenId);
 }
 
 /** The next few upcoming dated items shown in What’s next. */

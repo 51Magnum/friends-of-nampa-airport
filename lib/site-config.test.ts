@@ -26,10 +26,10 @@ describe("siteConfig placeholders", () => {
     expect(siteConfig.contactEmail).toBe(`info@${SITE_DOMAIN}`);
   });
 
-  it("keeps first meeting details as unresolved placeholders", () => {
-    expect(isUnresolvedPlaceholder(siteConfig.firstMeeting.date)).toBe(true);
+  it("sets the first meeting date and time, with the venue still to be announced", () => {
+    expect(siteConfig.firstMeeting.date).toBe("Wednesday, December 30, 2026");
+    expect(siteConfig.firstMeeting.time).toBe("7:00 p.m. MST");
     expect(isUnresolvedPlaceholder(siteConfig.firstMeeting.venue)).toBe(true);
-    expect(isUnresolvedPlaceholder(siteConfig.firstMeeting.time)).toBe(true);
   });
 
   it("uses the live MailerLite embedded signup form", () => {
@@ -39,9 +39,9 @@ describe("siteConfig placeholders", () => {
     expect(siteConfig.mailerLiteSignup.scriptSrc).toBe(
       "https://assets.mailerlite.com/js/universal.js",
     );
-    expect(
-      isUnresolvedPlaceholder(siteConfig.mailerLiteSignup.formSlug),
-    ).toBe(false);
+    expect(isUnresolvedPlaceholder(siteConfig.mailerLiteSignup.formSlug)).toBe(
+      false,
+    );
   });
 
   it("uses a group contact address pattern, not a personal name", () => {
@@ -71,8 +71,12 @@ describe("asapWorkshopNews", () => {
   it("points to the official City agenda and livestream", () => {
     expect(asapWorkshopNews.title).toMatch(/draft Airport Specific Area Plan/i);
     expect(asapWorkshopNews.paragraphs.join(" ")).toMatch(/8:00 a\.m\. MST/);
-    expect(asapWorkshopNews.paragraphs.join(" ")).toMatch(/does not include a public-comment item/);
-    expect(asapWorkshopNews.paragraphs.join(" ").toLowerCase()).not.toMatch(/shane/);
+    expect(asapWorkshopNews.paragraphs.join(" ")).toMatch(
+      /does not include a public-comment item/,
+    );
+    expect(asapWorkshopNews.paragraphs.join(" ").toLowerCase()).not.toMatch(
+      /shane/,
+    );
     expect(asapWorkshopNews.sources.map((source) => source.href)).toEqual([
       "https://nampa.primegov.com/Portal/Meeting?meetingTemplateId=10318",
       "https://www.youtube.com/@cityofnampapublicmeetings",
@@ -82,12 +86,13 @@ describe("asapWorkshopNews", () => {
     );
     expect(asapWorkshopNews.signupCallout).toEqual(announcementSignupCallout);
     expect(asapWorkshopNews.signupCallout.href).toBe("#signup");
-    expect(asapWorkshopNews.signupCallout.linkLabel).toBe("Sign up for updates");
+    expect(asapWorkshopNews.signupCallout.linkLabel).toBe(
+      "Sign up for updates",
+    );
     expect(asapWorkshopNews.postedDate).toBe("2026-11-17");
     expect(asapWorkshopNews.eventDate).toBe("2026-11-19");
   });
 });
-
 
 describe("pzCrosscreekNews", () => {
   it("states the Nov. 24 recommendation and next-step facts", () => {

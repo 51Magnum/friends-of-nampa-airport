@@ -30,7 +30,8 @@ export const pilotResourceGroups: PilotResourceGroup[] = [
       {
         label: "Aviation Weather Center",
         href: "https://aviationweather.gov/",
-        description: "Official METARs, TAFs, radar, and other aviation weather.",
+        description:
+          "Official METARs, TAFs, radar, and other aviation weather.",
       },
       {
         label: "1800wxbrief",
@@ -95,6 +96,12 @@ export const pilotResourceGroups: PilotResourceGroup[] = [
         description: "Official city page for Nampa Municipal Airport.",
       },
       {
+        label: "City T-hangar wait list",
+        href: "https://www.cityofnampa.us/383/City-Wait-List",
+        description:
+          "City of Nampa hangar wait list and whether it is currently open.",
+      },
+      {
         label: "ITD Division of Aeronautics",
         href: "https://itd.idaho.gov/aero/",
         description:
@@ -103,7 +110,8 @@ export const pilotResourceGroups: PilotResourceGroup[] = [
       {
         label: "AOPA: KMAN",
         href: "https://www.aopa.org/destinations/airports/KMAN/details",
-        description: "AOPA airport details and destination information for KMAN.",
+        description:
+          "AOPA airport details and destination information for KMAN.",
       },
     ],
   },

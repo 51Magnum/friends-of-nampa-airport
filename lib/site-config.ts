@@ -33,12 +33,10 @@ export const siteConfig = {
   /** TODO: confirm the exact group mailbox before publishing. */
   contactEmail: `info@${SITE_DOMAIN}`,
   firstMeeting: {
-    /** TODO: set when a date is booked. */
-    date: "[FIRST MEETING DATE]",
+    date: "Wednesday, December 30, 2026",
     /** TODO: set when a venue is booked. */
     venue: "[VENUE]",
-    /** TODO: set when a time is booked. */
-    time: "[TIME]",
+    time: "7:00 p.m. MST",
   },
   /**
    * Live MailerLite embedded form. The universal script plus the form slug
@@ -159,7 +157,6 @@ export const asapWorkshopNews = {
   ],
   signupCallout: announcementSignupCallout,
 } as const;
-
 
 export const kmanUpdateIntro =
   "A short look at recent, publicly documented items (as of November 2026):";
@@ -303,7 +300,6 @@ export const volunteerRoles = [
   },
   {
     title: "Website helper",
-    description:
-      "Keep this page current with meeting dates and announcements.",
+    description: "Keep this page current with meeting dates and announcements.",
   },
 ] as const;

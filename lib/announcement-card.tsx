@@ -46,7 +46,7 @@ export function AnnouncementCard({
           {announcement.text}
           <SourceLinks sources={[...announcement.sources]} />
         </p>
-      ) : announcement.paragraphs ? (
+      ) : announcement.paragraphs && announcement.sources.length > 0 ? (
         <p className="leading-7 text-muted">
           Official sources:
           <SourceLinks sources={[...announcement.sources]} />
