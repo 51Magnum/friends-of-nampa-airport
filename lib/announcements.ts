@@ -23,6 +23,11 @@ export type SiteAnnouncement = {
   title: string;
   /** Date the item was posted, YYYY-MM-DD. */
   postedDate: string;
+  /**
+   * Date new information was last added, YYYY-MM-DD. An updated item moves to
+   * the top of the homepage list and its 30-day archive clock restarts.
+   */
+  updatedDate?: string;
   /** For meeting items: the event date; stays on the homepage through this day. */
   eventDate?: string;
   /** Inclusive end date for a multi-day meeting, YYYY-MM-DD. */
@@ -122,8 +127,10 @@ export const siteAnnouncements: SiteAnnouncement[] = [
   },
   {
     id: "amazon-drone-deliveries",
-    title: "Amazon drone deliveries: airport no-fly zone and flight-path changes",
+    title:
+      "Amazon drone deliveries: airport no-fly zone and flight-path changes",
     postedDate: "2026-11-23",
+    updatedDate: "2026-12-07",
     text: kmanUpdates[5].text,
     sources: kmanUpdates[5].sources,
   },
@@ -138,7 +145,10 @@ export function announcementArchiveOn(item: SiteAnnouncement): string {
     const lastDay = item.eventEndDate ?? item.eventDate;
     return addCalendarDays(lastDay, 1);
   }
-  return addCalendarDays(item.postedDate, ANNOUNCEMENT_ARCHIVE_DAYS);
+  return addCalendarDays(
+    item.updatedDate ?? item.postedDate,
+    ANNOUNCEMENT_ARCHIVE_DAYS,
+  );
 }
 
 export function isCurrentAnnouncement(
@@ -152,7 +162,7 @@ export function isCurrentAnnouncement(
 }
 
 function announcementSortDate(item: SiteAnnouncement): string {
-  return item.eventDate ?? item.postedDate;
+  return item.updatedDate ?? item.eventDate ?? item.postedDate;
 }
 
 export function compareAnnouncementsNewestFirst(
@@ -170,6 +180,10 @@ function sortCurrentAnnouncements(
   items: SiteAnnouncement[],
 ): SiteAnnouncement[] {
   return items.slice().sort((a, b) => {
+    // Updated items go to the top, ahead of pinned items, newest update first.
+    if (Boolean(a.updatedDate) !== Boolean(b.updatedDate)) {
+      return a.updatedDate ? -1 : 1;
+    }
     if (Boolean(a.pinned) !== Boolean(b.pinned)) {
       return a.pinned ? -1 : 1;
     }

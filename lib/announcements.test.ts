@@ -106,12 +106,12 @@ describe("announcement archive rules", () => {
     const expires = sample[2];
     const pinned = sample[3];
     expect(announcementArchiveOn(expires)).toBe("2026-11-22");
-    expect(isCurrentAnnouncement(expires, atDenver("2026-11-21T12:00:00"))).toBe(
-      true,
-    );
-    expect(isCurrentAnnouncement(expires, atDenver("2026-11-22T00:00:00"))).toBe(
-      false,
-    );
+    expect(
+      isCurrentAnnouncement(expires, atDenver("2026-11-21T12:00:00")),
+    ).toBe(true);
+    expect(
+      isCurrentAnnouncement(expires, atDenver("2026-11-22T00:00:00")),
+    ).toBe(false);
     expect(isCurrentAnnouncement(pinned, atDenver("2027-06-01T12:00:00"))).toBe(
       true,
     );
@@ -136,15 +136,9 @@ describe("announcement archive rules", () => {
       },
     ];
     const now = atDenver("2026-11-21T08:00:00");
-    expect(
-      currentAnnouncements(extras, now, 5).map((item) => item.id),
-    ).toEqual([
-      "pinned",
-      "meeting",
-      "expired-override",
-      "newer-general",
-      "general",
-    ]);
+    expect(currentAnnouncements(extras, now, 5).map((item) => item.id)).toEqual(
+      ["pinned", "meeting", "expired-override", "newer-general", "general"],
+    );
     expect(
       overflowCurrentAnnouncements(extras, now, 5).map((item) => item.id),
     ).toEqual(["older-general"]);
@@ -166,7 +160,10 @@ describe("site announcements on November 21, 2026", () => {
     expect(idsOn("2026-12-24T23:59:00")).toContain("pz-crosscreek");
     expect(idsOn("2026-12-25T00:00:00")).not.toContain("pz-crosscreek");
     expect(
-      archivedAnnouncementIds(siteAnnouncements, atDenver("2026-12-25T00:00:00")),
+      archivedAnnouncementIds(
+        siteAnnouncements,
+        atDenver("2026-12-25T00:00:00"),
+      ),
     ).toContain("pz-crosscreek");
   });
 
@@ -180,29 +177,31 @@ describe("site announcements on November 21, 2026", () => {
     );
   });
 
-  it("shows at most five current items, pinned first, then newest first", () => {
-    expect(currentAnnouncements(siteAnnouncements, now).map((item) => item.id)).toEqual(
-      [
-        "city-hangar-waitlist",
-        "pz-crosscreek",
-        "amazon-drone-deliveries",
-        "aaron-bear-thanks",
-        "epa-settlement-comment",
-      ],
-    );
+  it("shows at most five current items, updated first, then pinned, then newest", () => {
+    expect(
+      currentAnnouncements(siteAnnouncements, now).map((item) => item.id),
+    ).toEqual([
+      "amazon-drone-deliveries",
+      "city-hangar-waitlist",
+      "pz-crosscreek",
+      "aaron-bear-thanks",
+      "epa-settlement-comment",
+    ]);
     expect(overflowCurrentAnnouncements(siteAnnouncements, now)).toEqual([]);
-    expect(archivedAnnouncements(siteAnnouncements, now).map((item) => item.id)).toEqual(
-      [
-        "asap-workshop",
-        "new-airport-superintendent",
-        "airport-annexation-rezone",
-        "faa-grants",
-      ],
-    );
+    expect(
+      archivedAnnouncements(siteAnnouncements, now).map((item) => item.id),
+    ).toEqual([
+      "asap-workshop",
+      "new-airport-superintendent",
+      "airport-annexation-rezone",
+      "faa-grants",
+    ]);
   });
 
   it("thanks Aaron Bear as an undated general item posted Nov. 21, without vacancy details", () => {
-    const thanks = siteAnnouncements.find((item) => item.id === "aaron-bear-thanks");
+    const thanks = siteAnnouncements.find(
+      (item) => item.id === "aaron-bear-thanks",
+    );
     expect(thanks).toBeDefined();
     expect(thanks?.postedDate).toBe("2026-11-21");
     expect(thanks?.eventDate).toBeUndefined();
@@ -224,5 +223,43 @@ describe("site announcements on November 21, 2026", () => {
     expect(text).not.toMatch(/shane/);
     expect(text).not.toMatch(/mueller/);
     expect(text).not.toMatch(/watkins/);
+  });
+});
+
+describe("updated announcements", () => {
+  it("moves an updated item to the top, ahead of pinned items", () => {
+    const items: SiteAnnouncement[] = [
+      {
+        id: "pinned",
+        title: "Pinned",
+        postedDate: "2026-11-13",
+        pinned: true,
+        sources: [],
+      },
+      { id: "newer", title: "Newer", postedDate: "2026-11-25", sources: [] },
+      {
+        id: "updated",
+        title: "Updated",
+        postedDate: "2026-11-01",
+        updatedDate: "2026-12-07",
+        sources: [],
+      },
+    ];
+    const ids = currentAnnouncements(
+      items,
+      new Date("2026-12-07T20:00:00Z"),
+    ).map((i) => i.id);
+    expect(ids).toEqual(["updated", "pinned", "newer"]);
+  });
+
+  it("restarts the 30-day archive clock from the update date", () => {
+    const item: SiteAnnouncement = {
+      id: "u",
+      title: "U",
+      postedDate: "2026-10-01",
+      updatedDate: "2026-12-07",
+      sources: [],
+    };
+    expect(announcementArchiveOn(item)).toBe("2027-01-06");
   });
 });
