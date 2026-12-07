@@ -231,7 +231,7 @@ export const kmanUpdates: AnnouncementItem[] = [
     ],
   },
   {
-    text: "Amazon Prime Air drone deliveries, which began October 30, 2026, operate from a fulfillment center on Franklin Road, not from Nampa Municipal Airport. According to documents filed with the city, Amazon's drones will not fly within a no-fly zone around the airport that extends 1 nautical mile from each side of the runway and 2.5 nautical miles beyond each end. During the city's May 2026 permit review, the Airport Commission raised concerns about airspace coordination and safety. After the service started, Nampa received 20 to 25 complaints from residents in about two weeks and requested flight data. Amazon told the city that its November 2–8 data shows it is operating within its permit, averaging about 350 flights a day, and said it will soon adjust flight patterns to reduce the concentration of flights over certain areas. Separately, a paramotor pilot told Idaho News 6 that an Amazon drone passed over his wing while he was landing; Amazon said its drones can detect and avoid aircraft, including paragliders without transponders.",
+    text: "Amazon Prime Air drone deliveries, which began October 30, 2026, operate from a fulfillment center on Franklin Road, not from Nampa Municipal Airport. According to documents filed with the city, Amazon's drones will not fly within a no-fly zone around the airport that extends 1 nautical mile from each side of the runway and 2.5 nautical miles beyond each end. During the city's May 2026 permit review, the Airport Commission raised concerns about airspace coordination and safety. After the service started, Nampa received 20 to 25 complaints from residents in about two weeks and requested flight data. Amazon told the city that its November 2–8 data shows it is operating within its permit, averaging about 350 flights a day, and said it would adjust flight patterns to reduce the concentration of flights over certain areas. On December 3, 2026, Amazon told reporters touring the Nampa site that it had completed a redistribution of its Nampa flight paths the previous week and had raised its operating altitude across the board. Amazon said its drones have a delivery radius of about 7.5 miles, and that part of that area is off-limits because of FAA no-fly rules around the airport. Separately, a paramotor pilot told Idaho News 6 that an Amazon drone passed over his wing while he was landing; Amazon said its drones can detect and avoid aircraft, including paragliders without transponders.",
     sources: [
       {
         label: "KTVB, October 30, 2026",
@@ -260,6 +260,14 @@ export const kmanUpdates: AnnouncementItem[] = [
       {
         label: "Idaho News 6 (KIVI), November 18, 2026",
         href: "https://www.kivitv.com/nampa/amazon-changing-drone-flight-paths-in-canyon-county-after-noise-complaints-near-miss-reports",
+      },
+      {
+        label: "KTVB, December 3, 2026",
+        href: "https://www.ktvb.com/article/news/local/idaho/amazon-says-adjusting-nampa-drone-delivery-flights-noise-complaints/277-1ca534cc-dbbe-4575-af82-1fcc6f05aeae",
+      },
+      {
+        label: "Idaho Press, December 3, 2026",
+        href: "https://www.idahopress.com/news/local/amazon-changes-nampa-drone-flights-after-resident-concerns/article_2d6370de-f4ae-4020-bde1-e143dd9b5edc.html",
       },
       {
         label: "City of Nampa, Drone Delivery",
