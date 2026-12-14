@@ -151,18 +151,19 @@ describe("announcement archive rules", () => {
 describe("site announcements on November 21, 2026", () => {
   const now = atDenver("2026-11-21T08:00:00");
 
-  it("keeps the Crosscreek result on the homepage for 30 days after Nov. 25", () => {
+  it("keeps the Crosscreek result on the homepage for 30 days after its Dec. 14 update", () => {
     const pz = siteAnnouncements.find((item) => item.id === "pz-crosscreek");
     expect(pz?.eventDate).toBeUndefined();
     expect(pz?.postedDate).toBe("2026-11-25");
-    expect(announcementArchiveOn(pz!)).toBe("2026-12-25");
+    expect(pz?.updatedDate).toBe("2026-12-14");
+    expect(announcementArchiveOn(pz!)).toBe("2027-01-13");
     expect(idsOn("2026-11-25T00:00:00")).toContain("pz-crosscreek");
-    expect(idsOn("2026-12-24T23:59:00")).toContain("pz-crosscreek");
-    expect(idsOn("2026-12-25T00:00:00")).not.toContain("pz-crosscreek");
+    expect(idsOn("2027-01-12T23:59:00")).toContain("pz-crosscreek");
+    expect(idsOn("2027-01-13T00:00:00")).not.toContain("pz-crosscreek");
     expect(
       archivedAnnouncementIds(
         siteAnnouncements,
-        atDenver("2026-12-25T00:00:00"),
+        atDenver("2027-01-13T00:00:00"),
       ),
     ).toContain("pz-crosscreek");
   });
@@ -182,8 +183,8 @@ describe("site announcements on November 21, 2026", () => {
       currentAnnouncements(siteAnnouncements, now).map((item) => item.id),
     ).toEqual([
       "first-meeting-2026-12-30",
-      "amazon-drone-deliveries",
       "pz-crosscreek",
+      "amazon-drone-deliveries",
       "aaron-bear-thanks",
       "epa-settlement-comment",
     ]);
@@ -256,13 +257,14 @@ describe("updated announcements", () => {
     expect(announcementArchiveOn(item)).toBe("2027-01-06");
   });
 
-  it("shows the first meeting, then the drone update, at the top on December 7", () => {
+  it("shows the first meeting, then the Crosscreek update, at the top on December 14", () => {
     const ids = currentAnnouncements(
       siteAnnouncements,
-      new Date("2026-12-07T21:00:00Z"),
+      new Date("2026-12-14T21:00:00Z"),
     ).map((i) => i.id);
-    expect(ids.slice(0, 2)).toEqual([
+    expect(ids.slice(0, 3)).toEqual([
       "first-meeting-2026-12-30",
+      "pz-crosscreek",
       "amazon-drone-deliveries",
     ]);
     expect(ids).not.toContain("city-hangar-waitlist");

@@ -77,6 +77,7 @@ export const siteAnnouncements: SiteAnnouncement[] = [
     id: pzCrosscreekNews.id,
     title: pzCrosscreekNews.title,
     postedDate: pzCrosscreekNews.postedDate,
+    updatedDate: pzCrosscreekNews.updatedDate,
     paragraphs: pzCrosscreekNews.paragraphs,
     stand: pzCrosscreekNews.stand,
     closingParagraphs: pzCrosscreekNews.closingParagraphs,

@@ -110,7 +110,8 @@ describe("pzCrosscreekNews", () => {
     expect(body).toMatch(/7–1/);
     expect(body).toMatch(/recommended denial/);
     expect(body).toMatch(/City Council makes the final decision/);
-    expect(body).toMatch(/hearing date has not been posted/i);
+    expect(body).toMatch(/February 16, 2027/);
+    expect(body).toMatch(/not official until published/);
     expect(body).not.toMatch(/12:00 noon MST on Tuesday, November 24/);
     expect(body).not.toMatch(/pzall@cityofnampa\.us/);
     expect(body.toLowerCase()).not.toMatch(/shane/);
@@ -120,6 +121,7 @@ describe("pzCrosscreekNews", () => {
       "https://www.youtube.com/watch?v=ts1xKNIvMJU",
       "https://nampa.primegov.com/Portal/Meeting?meetingTemplateId=10512",
       "https://www.cityofnampa.us/1433/Upcoming-Public-Hearings",
+      "https://boisebuilds.com/nampa/tbd-victory-rd-ann-00373-2026",
       "/docs/faa-helena-crosscreek-2026-11-13.pdf",
       "/docs/itd-aeronautics-crosscreek-2026-11-20.pdf",
     ]);
@@ -131,6 +133,7 @@ describe("pzCrosscreekNews", () => {
     );
     expect(pzCrosscreekNews.signupCallout).toEqual(announcementSignupCallout);
     expect(pzCrosscreekNews.postedDate).toBe("2026-11-25");
+    expect(pzCrosscreekNews.updatedDate).toBe("2026-12-14");
     expect("eventDate" in pzCrosscreekNews).toBe(false);
   });
 });

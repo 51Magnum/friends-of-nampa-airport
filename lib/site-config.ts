@@ -96,6 +96,7 @@ export const pzCrosscreekNews = {
   id: "pz-crosscreek",
   title: "Planning & Zoning recommends denial of Crosscreek, 7–1",
   postedDate: "2026-11-25",
+  updatedDate: "2026-12-14",
   paragraphs: [
     "On Tuesday, November 24, 2026, the Nampa Planning & Zoning Commission recommended denial of the Crosscreek annexation and RS-4 zoning request at 0 E Victory Road (ANN-00373-2026), by a 7–1 vote. The request, from Idaho Holdings LLC representing Nokota Holdings LLC, was for up to 169 single-family homes on about 52 acres near Nampa Municipal Airport, with a proposed 1,000-foot aviation-compatible buffer from the runway. The Commission’s action is a recommendation only. City Council makes the final decision on annexation and zoning.",
     "The parcel is next to the airport. The FAA Helena Airports District Office’s November 13, 2026 letter says the property is about 490 feet from the Runway 11/29 pavement edge at its closest point, and that Grant Assurance 21 asks the city, as a federally obligated airport sponsor, to restrict land near the airport to uses compatible with normal airport operations. The City’s Airport Division told the Commission the project lies in the AHRA-2 transition/influence buffer of the draft Airport Specific Area Plan and is “recommended not compatible” for medium- or high-density residential under that still-unadopted plan. The Airport Commission has said it considers the proposal incompatible with the draft ASAP and recommends light-industrial uses within a one-mile radius of the airport. On November 20, 2026, the Idaho Transportation Department Division of Aeronautics wrote that the proposed project is in the airport traffic-pattern area and that low-density development is recommended over high-density development.",
@@ -106,7 +107,7 @@ export const pzCrosscreekNews = {
     text: "Friends of Nampa Airport supports growth that works with the airport, and we oppose land development that is not compatible with the Airport Specific Area Plan (ASAP).",
   },
   closingParagraphs: [
-    "A City Council hearing date has not been posted. The city’s list of upcoming public hearings does not yet include Crosscreek, and official minutes of the November 24 meeting have not been published. We will update this page when the city schedules the Council hearing. The official recording of the Planning & Zoning meeting is linked below.",
+    "City Council makes the final decision. Boise Builds, which tracks the city’s development case records, now lists a City Council public hearing on Crosscreek for Tuesday, February 16, 2027. The city’s own list of upcoming public hearings does not show that date yet, and the city notes that hearing dates are subject to change and are not official until published in the newspaper of record. We will confirm the date here once the city posts it. The official recording of the Planning & Zoning meeting is linked below.",
   ],
   sources: [
     {
@@ -120,6 +121,10 @@ export const pzCrosscreekNews = {
     {
       label: "Upcoming public hearings",
       href: "https://www.cityofnampa.us/1433/Upcoming-Public-Hearings",
+    },
+    {
+      label: "Boise Builds, Crosscreek case timeline",
+      href: "https://boisebuilds.com/nampa/tbd-victory-rd-ann-00373-2026",
     },
     {
       label: "FAA letter (Nov. 13, 2026)",
