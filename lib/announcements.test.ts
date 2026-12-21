@@ -183,8 +183,8 @@ describe("site announcements on November 21, 2026", () => {
       currentAnnouncements(siteAnnouncements, now).map((item) => item.id),
     ).toEqual([
       "first-meeting-2026-12-30",
-      "pz-crosscreek",
       "amazon-drone-deliveries",
+      "pz-crosscreek",
       "aaron-bear-thanks",
       "epa-settlement-comment",
     ]);
@@ -257,15 +257,15 @@ describe("updated announcements", () => {
     expect(announcementArchiveOn(item)).toBe("2027-01-06");
   });
 
-  it("shows the first meeting, then the Crosscreek update, at the top on December 14", () => {
+  it("shows the first meeting, then the drone update, at the top on December 21", () => {
     const ids = currentAnnouncements(
       siteAnnouncements,
-      new Date("2026-12-14T21:00:00Z"),
+      new Date("2026-12-21T21:00:00Z"),
     ).map((i) => i.id);
     expect(ids.slice(0, 3)).toEqual([
       "first-meeting-2026-12-30",
-      "pz-crosscreek",
       "amazon-drone-deliveries",
+      "pz-crosscreek",
     ]);
     expect(ids).not.toContain("city-hangar-waitlist");
   });
