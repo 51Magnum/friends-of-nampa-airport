@@ -233,7 +233,7 @@ export const kmanUpdates: AnnouncementItem[] = [
     ],
   },
   {
-    text: "Amazon Prime Air drone deliveries, which began October 30, 2026, operate from a fulfillment center on Franklin Road, not from Nampa Municipal Airport. According to documents filed with the city, Amazon's drones will not fly within a no-fly zone around the airport that extends 1 nautical mile from each side of the runway and 2.5 nautical miles beyond each end. During the city's May 2026 permit review, the Airport Commission raised concerns about airspace coordination and safety. After the service started, Nampa received 20 to 25 complaints from residents in about two weeks and requested flight data. Amazon told the city that its November 2–8 data shows it is operating within its permit, averaging about 350 flights a day, and said it would adjust flight patterns to reduce the concentration of flights over certain areas. On December 3, 2026, Amazon told reporters touring the Nampa site that it had completed a redistribution of its Nampa flight paths the previous week and had raised its operating altitude across the board. Amazon said its drones have a delivery radius of about 7.5 miles, and that part of that area is off-limits because of FAA no-fly rules around the airport. Separately, a paramotor pilot told Idaho News 6 that an Amazon drone passed over his wing while he was landing; Amazon said its drones can detect and avoid aircraft, including paragliders without transponders. On December 16, 2026, the city posted a direct Amazon email for drone feedback (AmazonDroneFeedback@amazon.com). For its December 21, 2026 meeting, the Nampa City Council scheduled a public hearing and first reading of an emergency ordinance for a temporary moratorium of up to 182 days on permits and applications for commercial drone launching or delivery facilities under Idaho Code § 67-6523.",
+    text: "Amazon Prime Air drone deliveries, which began October 30, 2026, operate from a fulfillment center on Franklin Road, not from Nampa Municipal Airport. According to documents filed with the city, Amazon's drones will not fly within a no-fly zone around the airport that extends 1 nautical mile from each side of the runway and 2.5 nautical miles beyond each end. During the city's May 2026 permit review, the Airport Commission raised concerns about airspace coordination and safety. After the service started, Nampa received 20 to 25 complaints from residents in about two weeks and requested flight data. Amazon told the city that its November 2–8 data shows it is operating within its permit, averaging about 350 flights a day, and said it would adjust flight patterns to reduce the concentration of flights over certain areas. On December 3, 2026, Amazon told reporters touring the Nampa site that it had completed a redistribution of its Nampa flight paths the previous week and had raised its operating altitude across the board. Amazon said its drones have a delivery radius of about 7.5 miles, and that part of that area is off-limits because of FAA no-fly rules around the airport. Separately, a paramotor pilot told Idaho News 6 that an Amazon drone passed over his wing while he was landing; Amazon said its drones can detect and avoid aircraft, including paragliders without transponders. On December 16, 2026, the city posted a direct Amazon email for drone feedback (AmazonDroneFeedback@amazon.com). On December 21, 2026, the Nampa City Council voted unanimously to adopt an emergency moratorium of 182 days on permits and applications for new commercial drone launching or delivery facilities, under Idaho Code § 67-6523. The pause does not shut down Amazon's existing drone deliveries from its Franklin Road hub. It applies to new permits and applications, and gives the city time to write drone rules into city code.",
     sources: [
       {
         label: "KTVB, October 30, 2026",
@@ -278,6 +278,18 @@ export const kmanUpdates: AnnouncementItem[] = [
       {
         label: "Nampa City Council agenda, December 21, 2026",
         href: "https://nampa.primegov.com/Public/CompiledDocument?meetingTemplateId=10376&compileOutputType=1",
+      },
+      {
+        label: "KTVB, December 21, 2026",
+        href: "https://www.ktvb.com/article/news/local/idaho/nampa-unanimously-passes-moratorium-new-drone-facilities-after-hours-public-comment/277-002a1ddc-f31d-428c-a7b1-7beb18100040",
+      },
+      {
+        label: "IdahoNews.com (CBS2), December 21, 2026",
+        href: "https://idahonews.com/news/local/nampa-city-council-to-hold-public-hearing-on-temporary-moratorium-for-drone-deliveries",
+      },
+      {
+        label: "Idaho News 6 (KIVI), December 21, 2026",
+        href: "https://www.kivitv.com/nampa/nampa-considers-moratorium-on-new-commercial-drone-delivery-facilities",
       },
     ],
   },

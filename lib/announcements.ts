@@ -136,9 +136,9 @@ export const siteAnnouncements: SiteAnnouncement[] = [
   {
     id: "amazon-drone-deliveries",
     title:
-      "Amazon drone deliveries: airport no-fly zone and flight-path changes",
+      "Amazon drone deliveries: City Council passes 182-day moratorium on new facilities",
     postedDate: "2026-11-23",
-    updatedDate: "2026-12-21",
+    updatedDate: "2026-12-22",
     text: kmanUpdates[5].text,
     sources: kmanUpdates[5].sources,
   },
