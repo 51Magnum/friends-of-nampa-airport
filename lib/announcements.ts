@@ -66,9 +66,9 @@ export const siteAnnouncements: SiteAnnouncement[] = [
     postedDate: "2026-12-07",
     eventDate: "2026-12-30",
     paragraphs: [
-      "Friends of Nampa Airport will hold its first public meeting on Wednesday, December 30, 2026, at 7:00 p.m. MST. The location will be announced soon.",
+      "Friends of Nampa Airport will hold its first public meeting on Wednesday, December 30, 2026, at 7:00 p.m. MST at the AvCenter, 103 Municipal Dr., Nampa, ID 83687.",
       "Topics will include the Braeburn Creek development, which goes to the Nampa City Council on January 4, and the Crosscreek project. Pilots, hangar tenants, airport users, and anyone who cares about the airport are welcome.",
-      `Please RSVP to ${siteConfig.contactEmail}. If you have a suggestion for where we could hold the meeting, let us know at the same address.`,
+      `Space is limited, so please RSVP to ${siteConfig.contactEmail} if you plan to attend, and let us know how many people will be coming with you.`,
     ],
     sources: [],
     signupCallout: announcementSignupCallout,

@@ -26,10 +26,13 @@ describe("siteConfig placeholders", () => {
     expect(siteConfig.contactEmail).toBe(`info@${SITE_DOMAIN}`);
   });
 
-  it("sets the first meeting date and time, with the venue still to be announced", () => {
+  it("sets the first meeting date, time, and venue", () => {
     expect(siteConfig.firstMeeting.date).toBe("Wednesday, December 30, 2026");
     expect(siteConfig.firstMeeting.time).toBe("7:00 p.m. MST");
-    expect(isUnresolvedPlaceholder(siteConfig.firstMeeting.venue)).toBe(true);
+    expect(isUnresolvedPlaceholder(siteConfig.firstMeeting.venue)).toBe(false);
+    expect(siteConfig.firstMeeting.venue).toBe(
+      "AvCenter, 103 Municipal Dr., Nampa, ID 83687",
+    );
   });
 
   it("uses the live MailerLite embedded signup form", () => {

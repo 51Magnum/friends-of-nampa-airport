@@ -34,8 +34,7 @@ export const siteConfig = {
   contactEmail: `info@${SITE_DOMAIN}`,
   firstMeeting: {
     date: "Wednesday, December 30, 2026",
-    /** TODO: set when a venue is booked. */
-    venue: "[VENUE]",
+    venue: "AvCenter, 103 Municipal Dr., Nampa, ID 83687",
     time: "7:00 p.m. MST",
   },
   /**

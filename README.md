@@ -44,9 +44,9 @@ The site domain and origin live in `lib/site-config.ts` (`SITE_DOMAIN` / `SITE_O
 - `app/page.tsx` — single-page site (mission, announcements, meetings, official links, volunteer roles, signup, contact)
 - `app/layout.tsx` — root layout with shared header/footer
 - `app/opengraph-image.tsx` — dynamic social share image
-- `lib/site-config.ts` — group name, domain, official links, MailerLite signup embed IDs, and visible placeholders for the first meeting (edit copy here)
+- `lib/site-config.ts` — group name, domain, official links, MailerLite signup embed IDs, and first-meeting details (edit copy here)
 - `lib/mailerlite-signup-form.tsx` — MailerLite universal-script embed for the website signup form
 
 ## Placeholders
 
-The group domain is `friendsofnampaairport.org`, and the contact address is `info@friendsofnampaairport.org`. The email sign-up section embeds the live MailerLite form from `siteConfig.mailerLiteSignup` (account `2793534`, form slug `7X2Z1t`). Until the first meeting is booked, `lib/site-config.ts` still holds TODO values such as `[FIRST MEETING DATE]`, `[VENUE]`, and `[TIME]`, which the site renders as clearly marked placeholders.
+The group domain is `friendsofnampaairport.org`, and the contact address is `info@friendsofnampaairport.org`. The email sign-up section embeds the live MailerLite form from `siteConfig.mailerLiteSignup` (account `2793534`, form slug `7X2Z1t`). The first meeting date, time, and venue are set in `siteConfig.firstMeeting` in `lib/site-config.ts`; any unresolved value would render as a clearly marked placeholder.

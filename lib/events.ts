@@ -113,7 +113,7 @@ export const upcomingEvents: UpcomingEvent[] = [
     kind: "Friends of Nampa Airport",
     date: "2026-12-30",
     time: "7:00 p.m. MST",
-    location: "Location to be announced",
+    location: "AvCenter, 103 Municipal Dr., Nampa, ID 83687",
     href: "https://www.friendsofnampaairport.org/#meetings",
     sourceLabel: "Meeting details",
   },

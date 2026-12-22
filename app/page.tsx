@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import {
-  isUnresolvedPlaceholder,
   meetingAgenda,
   officialLinks,
   siteConfig,
@@ -183,41 +182,14 @@ export default function Home() {
           <div className="rounded-2xl border border-amber-bright/40 bg-amber-soft p-6 shadow-sm sm:p-8">
             <p className="leading-7 text-ink">
               <strong className="font-semibold text-navy">First meeting:</strong>{" "}
-              {!isUnresolvedPlaceholder(siteConfig.firstMeeting.date) &&
-              !isUnresolvedPlaceholder(siteConfig.firstMeeting.time) &&
-              isUnresolvedPlaceholder(siteConfig.firstMeeting.venue) ? (
-                <>
-                  {siteConfig.firstMeeting.date}, {siteConfig.firstMeeting.time}.
-                  Location to be announced soon. Please RSVP to{" "}
-                  <a
-                    href={`mailto:${siteConfig.contactEmail}`}
-                    className="font-medium text-sky underline underline-offset-2 hover:text-navy"
-                  >
-                    {siteConfig.contactEmail}
-                  </a>
-                  , and let us know if you have a suggestion for where to meet.
-                </>
-              ) : [
-                  siteConfig.firstMeeting.date,
-                  siteConfig.firstMeeting.venue,
-                  siteConfig.firstMeeting.time,
-                ].some(isUnresolvedPlaceholder) ? (
-                <>
-                  Date, time, and place to be announced.{" "}
-                  <a
-                    href="#signup"
-                    className="font-medium text-sky underline underline-offset-2 hover:text-navy"
-                  >
-                    Sign up for updates
-                  </a>{" "}
-                  and we&apos;ll email you as soon as it&apos;s set.
-                </>
-              ) : (
-                <>
-                  {siteConfig.firstMeeting.date}, {siteConfig.firstMeeting.venue},{" "}
-                  {siteConfig.firstMeeting.time}
-                </>
-              )}
+              {siteConfig.firstMeeting.date}, {siteConfig.firstMeeting.time}, at the {siteConfig.firstMeeting.venue}. Space is limited, so please RSVP to{" "}
+              <a
+                href={`mailto:${siteConfig.contactEmail}`}
+                className="font-medium text-sky underline underline-offset-2 hover:text-navy"
+              >
+                {siteConfig.contactEmail}
+              </a>
+              .
             </p>
           </div>
           <div className="rounded-2xl border border-line bg-paper p-6 shadow-sm sm:p-8">
