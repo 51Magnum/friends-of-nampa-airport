@@ -17,7 +17,10 @@ function atDenver(isoLocal: string): Date {
 }
 
 function idsOn(isoLocal: string): string[] {
-  return currentAnnouncements(siteAnnouncements, atDenver(isoLocal)).map(
+  return currentAnnouncements(
+    announcementsBeforeBraeburnPush,
+    atDenver(isoLocal),
+  ).map(
     (item) => item.id,
   );
 }
@@ -148,11 +151,15 @@ describe("announcement archive rules", () => {
   });
 });
 
+const announcementsBeforeBraeburnPush = siteAnnouncements.filter(
+  (item) => item.id !== "braeburn-creek-council-2027-01-04",
+);
+
 describe("site announcements on November 21, 2026", () => {
   const now = atDenver("2026-11-21T08:00:00");
 
   it("keeps the Crosscreek result on the homepage for 30 days after its Dec. 14 update", () => {
-    const pz = siteAnnouncements.find((item) => item.id === "pz-crosscreek");
+    const pz = announcementsBeforeBraeburnPush.find((item) => item.id === "pz-crosscreek");
     expect(pz?.eventDate).toBeUndefined();
     expect(pz?.postedDate).toBe("2026-11-25");
     expect(pz?.updatedDate).toBe("2026-12-14");
@@ -162,25 +169,25 @@ describe("site announcements on November 21, 2026", () => {
     expect(idsOn("2027-01-13T00:00:00")).not.toContain("pz-crosscreek");
     expect(
       archivedAnnouncementIds(
-        siteAnnouncements,
+        announcementsBeforeBraeburnPush,
         atDenver("2027-01-13T00:00:00"),
       ),
     ).toContain("pz-crosscreek");
   });
 
   it("has already archived the Nov. 19 ASAP workshop and keeps #asap-workshop in the archive list", () => {
-    const asap = siteAnnouncements.find((item) => item.id === "asap-workshop");
+    const asap = announcementsBeforeBraeburnPush.find((item) => item.id === "asap-workshop");
     expect(asap?.eventDate).toBe("2026-11-19");
     expect(idsOn("2026-11-19T23:59:00")).toContain("asap-workshop");
     expect(idsOn("2026-11-21T08:00:00")).not.toContain("asap-workshop");
-    expect(archivedAnnouncementIds(siteAnnouncements, now)).toContain(
+    expect(archivedAnnouncementIds(announcementsBeforeBraeburnPush, now)).toContain(
       "asap-workshop",
     );
   });
 
   it("shows at most five current items, newest first", () => {
     expect(
-      currentAnnouncements(siteAnnouncements, now).map((item) => item.id),
+      currentAnnouncements(announcementsBeforeBraeburnPush, now).map((item) => item.id),
     ).toEqual([
       "first-meeting-2026-12-30",
       "amazon-drone-deliveries",
@@ -188,9 +195,9 @@ describe("site announcements on November 21, 2026", () => {
       "aaron-bear-thanks",
       "epa-settlement-comment",
     ]);
-    expect(overflowCurrentAnnouncements(siteAnnouncements, now)).toEqual([]);
+    expect(overflowCurrentAnnouncements(announcementsBeforeBraeburnPush, now)).toEqual([]);
     expect(
-      archivedAnnouncements(siteAnnouncements, now).map((item) => item.id),
+      archivedAnnouncements(announcementsBeforeBraeburnPush, now).map((item) => item.id),
     ).toEqual([
       "asap-workshop",
       "new-airport-superintendent",
@@ -200,7 +207,7 @@ describe("site announcements on November 21, 2026", () => {
   });
 
   it("thanks Aaron Bear as an undated general item posted Nov. 21, without vacancy details", () => {
-    const thanks = siteAnnouncements.find(
+    const thanks = announcementsBeforeBraeburnPush.find(
       (item) => item.id === "aaron-bear-thanks",
     );
     expect(thanks).toBeDefined();
@@ -220,7 +227,7 @@ describe("site announcements on November 21, 2026", () => {
   });
 
   it("does not name private individuals in announcement copy", () => {
-    const text = JSON.stringify(siteAnnouncements).toLowerCase();
+    const text = JSON.stringify(announcementsBeforeBraeburnPush).toLowerCase();
     expect(text).not.toMatch(/shane/);
     expect(text).not.toMatch(/mueller/);
     expect(text).not.toMatch(/watkins/);
@@ -259,7 +266,7 @@ describe("updated announcements", () => {
 
   it("shows the first meeting, then the drone update, at the top on December 21", () => {
     const ids = currentAnnouncements(
-      siteAnnouncements,
+      announcementsBeforeBraeburnPush,
       new Date("2026-12-21T21:00:00Z"),
     ).map((i) => i.id);
     expect(ids.slice(0, 3)).toEqual([
@@ -268,5 +275,51 @@ describe("updated announcements", () => {
       "pz-crosscreek",
     ]);
     expect(ids).not.toContain("city-hangar-waitlist");
+  });
+});
+
+describe("Braeburn Creek City Council hearing announcement", () => {
+  it("puts the Jan. 4 Braeburn Creek hearing at the top on December 27 and keeps it through the hearing", () => {
+    const ids = currentAnnouncements(
+      siteAnnouncements,
+      new Date("2026-12-27T14:30:00Z"),
+    ).map((i) => i.id);
+    expect(ids[0]).toBe("braeburn-creek-council-2027-01-04");
+    expect(ids.slice(1, 3)).toEqual([
+      "first-meeting-2026-12-30",
+      "amazon-drone-deliveries",
+    ]);
+    const item = siteAnnouncements.find(
+      (entry) => entry.id === "braeburn-creek-council-2027-01-04",
+    );
+    expect(item?.eventDate).toBe("2027-01-04");
+    expect(announcementArchiveOn(item!)).toBe("2027-01-05");
+    const copy = JSON.stringify(item);
+    expect(copy).toMatch(/487 single-family homes/);
+    expect(copy).toMatch(/138 acres/);
+    expect(copy).toMatch(/ANN-00371-2026/);
+    expect(copy).toMatch(/SPP-00184-2026/);
+    expect(copy).toMatch(/6:00 p\.m\. MST/);
+    expect(copy).toMatch(/12:00 noon/);
+    expect(copy).toMatch(/continuance/);
+    expect(copy).toMatch(/December 30/);
+    expect(copy).toMatch(/Airport Specific Area Plan \(ASAP\)/);
+    expect(
+      item?.sources.some((source) => source.href === "/documents"),
+    ).toBe(true);
+  });
+
+  it("lists the Jan. 4 Council hearing in What’s next, capped at four items", async () => {
+    const { visibleUpcomingEvents } = await import("./events");
+    const ids = visibleUpcomingEvents(
+      undefined,
+      new Date("2026-12-27T14:30:00Z"),
+    ).map((event) => event.id);
+    expect(ids).toEqual([
+      "fona-first-meeting-2026-12-30",
+      "council-braeburn-2027-01-04",
+      "airport-commission-2027-01-11",
+      "airport-commission-2027-02-08",
+    ]);
   });
 });

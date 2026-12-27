@@ -118,6 +118,17 @@ export const upcomingEvents: UpcomingEvent[] = [
     sourceLabel: "Meeting details",
   },
   {
+    id: "council-braeburn-2027-01-04",
+    title: "City Council public hearing: Braeburn Creek (487 homes)",
+    kind: "City Council",
+    date: "2027-01-04",
+    time: "6:00 p.m. MST (public hearings)",
+    location: "Council Chambers, City Hall, 411 Third Street South",
+    href: "https://www.cityofnampa.us/1433/Upcoming-Public-Hearings",
+    sourceLabel: "City public hearings",
+    note: "Public hearing on ANN-00371-2026 and SPP-00184-2026, continued from November 2, 2026, at the applicant’s request. Council meets at 5:00 p.m.; public hearings begin at 6:00 p.m. Written comments via the Public Meetings portal until 12:00 noon on the day of the meeting.",
+  },
+  {
     id: "airport-commission-2027-01-11",
     title: "Airport Commission meeting",
     kind: "Airport Commission",

@@ -19,7 +19,11 @@ describe("archive entries", () => {
       "airport-annexation-rezone",
       "faa-grants",
     ]);
-    expect(overflowAnnouncementEntries(now)).toEqual([]);
+    // The Dec. 27 Braeburn Creek item sorts by its Jan. 4 hearing date, so in this
+    // historical snapshot it takes a homepage slot and pushes the EPA item to overflow.
+    expect(overflowAnnouncementEntries(now).map((entry) => entry.id)).toEqual([
+      "epa-settlement-comment",
+    ]);
     expect(archivedAnchorIds(now)).toEqual(
       expect.arrayContaining([
         "asap-workshop",

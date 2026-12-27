@@ -34,17 +34,27 @@ export const watchingItems: WatchingItem[] = [
     id: "braeburn-creek",
     title: "Braeburn Creek",
     status:
-      "City Council public hearing continued to January 4, 2027, at the applicant’s request",
+      "City Council public hearing set for Monday, January 4, 2027 (continued from November 2 at the applicant’s request)",
     whyItMatters:
       "A proposal to annex land at Amity Avenue and Happy Valley Road for about 487 homes on about 138 acres near the airport (ANN-00371-2026, SPP-00184-2026). The Planning & Zoning Commission recommended approval on September 29, 2026. Nearby residential development raises compatible land-use questions under FAA Grant Assurance 21, which asks airport sponsors to help prevent incompatible uses around the airport.",
     nextDate: "2027-01-04",
     nextDateLabel:
       "Next: Monday, Jan. 4, 2027, 6:00 p.m. MST, Council Chambers, City Hall",
+    howToWeighIn:
+      "Public hearings begin at 6:00 p.m. MST on January 4 in the Council Chambers at Nampa City Hall, 411 3rd Street South. Written comments can be submitted from the city’s Public Meetings portal with the comment bubble next to the meeting agenda, once the agenda is posted, until 12:00 noon on the day of the meeting. If the hearing is continued, showing up and commenting still puts community concerns on the official record.",
     note: "The FAA, Idaho Transportation Department Division of Aeronautics, AOPA, and the Idaho Aviation Association have submitted letters on airport compatibility.",
     sources: [
       {
+        label: "Announcement",
+        href: "#braeburn-creek-council-2027-01-04",
+      },
+      {
         label: "City public hearings",
         href: "https://www.cityofnampa.us/1433/Upcoming-Public-Hearings",
+      },
+      {
+        label: "City Public Meetings portal",
+        href: "https://nampa.primegov.com/public/portal",
       },
       {
         label: "FAA grant assurances",

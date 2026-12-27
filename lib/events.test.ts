@@ -96,7 +96,7 @@ describe("isUpcomingEvent and visibleUpcomingEvents", () => {
       "warhawk-kilroy-2026-12-01",
       "airport-commission-2026-12-14",
       "fona-first-meeting-2026-12-30",
-      "airport-commission-2027-01-11",
+      "council-braeburn-2027-01-04",
     ]);
   });
 
@@ -152,6 +152,7 @@ describe("upcoming event data", () => {
       "warhawk-kilroy-2026-12-01",
       "airport-commission-2026-12-14",
       "fona-first-meeting-2026-12-30",
+      "council-braeburn-2027-01-04",
       "airport-commission-2027-01-11",
       "airport-commission-2027-02-08",
       "warhawk-homeschool-2027-02-10",

@@ -61,6 +61,66 @@ export type SiteAnnouncement = {
  */
 export const siteAnnouncements: SiteAnnouncement[] = [
   {
+    id: "braeburn-creek-council-2027-01-04",
+    title:
+      "Braeburn Creek goes to City Council on Monday, January 4: please show up and comment",
+    postedDate: "2026-12-27",
+    eventDate: "2027-01-04",
+    paragraphs: [
+      "The Nampa City Council is scheduled to hold a public hearing on Monday, January 4, 2027, on Braeburn Creek (ANN-00371-2026 and SPP-00184-2026), a proposal to annex and develop 487 single-family homes on about 138 acres at 0 Amity Avenue and 324 S. Happy Valley Road, near Nampa Municipal Airport. The Council hearing was continued from November 2, 2026, at the applicant’s request. The city’s list of upcoming public hearings shows the January 4 hearing. The Council meeting starts at 5:00 p.m. MST, and public hearings begin at 6:00 p.m. MST, in the Council Chambers at Nampa City Hall, 411 3rd Street South.",
+      "Why it matters: the site is near the airport, and the Idaho Transportation Department Division of Aeronautics wrote that it lies underneath the flight path for aircraft landing on Runway 29. FAA Grant Assurance 21 asks the city, as the airport’s sponsor, to restrict land near the airport to uses compatible with normal airport operations. The FAA, ITD Aeronautics, AOPA, and the Idaho Aviation Association have all submitted letters about airport compatibility for this project, and they are posted on our documents page.",
+      "We have heard that the applicant might ask for another continuance. The city has not posted any continuance, and the January 4 agenda is not out yet; regular Council agendas are typically posted by 5:00 p.m. on the Thursday before the meeting. Even if the hearing is continued, showing up and submitting written comments puts community concerns about airport compatibility on the official record.",
+    ],
+    stand: {
+      label: "Where FoNA stands",
+      text: "Friends of Nampa Airport supports growth that works with the airport, and we oppose land development that is not compatible with the Airport Specific Area Plan (ASAP).",
+    },
+    closingParagraphs: [
+      "How to attend: come to the Council Chambers at Nampa City Hall, 411 3rd Street South, for the public hearings, which begin at 6:00 p.m. MST. Once the agenda is posted, you can sign up to speak in person with the microphone button on the city’s Public Meetings portal. Speakers are typically limited to three minutes. The meeting is also livestreamed on the city’s YouTube channel.",
+      "How to comment in writing: the city’s Public Comment page says written comments for City Council can be submitted from the Public Meetings portal by clicking the comment bubble next to the meeting agenda, once the agenda has been posted, and that comments are accepted until 12:00 noon on the day of the meeting. Please name Braeburn Creek and the file numbers ANN-00371-2026 and SPP-00184-2026, and say in your own words why airport compatibility matters to you. Questions about public comment can go to the City Clerk’s Office at (208) 468-5415.",
+      `Our first Friends of Nampa Airport meeting is this Wednesday, December 30, at 7:00 p.m. MST at the AvCenter, 103 Municipal Dr., Nampa, ID 83687. Braeburn Creek is one of the topics, and we will talk about how to prepare for January 4. Space is limited, so please RSVP to ${siteConfig.contactEmail} and let us know how many people will be coming with you.`,
+    ],
+    sources: [
+      {
+        label: "City upcoming public hearings",
+        href: "https://www.cityofnampa.us/1433/Upcoming-Public-Hearings",
+      },
+      {
+        label: "City Public Meetings portal (sign up to speak or comment)",
+        href: "https://nampa.primegov.com/public/portal",
+      },
+      {
+        label: "City public comment instructions",
+        href: "https://www.cityofnampa.us/1616/Public-Comment",
+      },
+      {
+        label: "Braeburn Creek letters and documents",
+        href: "/documents",
+      },
+      {
+        label: "FAA letter (Oct. 16, 2026)",
+        href: "/docs/faa-helena-braeburn-2026-10-16.pdf",
+      },
+      {
+        label: "ITD Aeronautics letter (Oct. 15, 2026)",
+        href: "/docs/itd-aeronautics-braeburn-2026-10-15.pdf",
+      },
+      {
+        label: "AOPA letter (Oct. 1, 2026)",
+        href: "/docs/aopa-braeburn-2026-10-01.pdf",
+      },
+      {
+        label: "Idaho Aviation Association letter (Nov. 2, 2026)",
+        href: "/docs/iaa-braeburn-2026-11-02.pdf",
+      },
+      {
+        label: "Meeting livestream",
+        href: "https://www.youtube.com/@cityofnampapublicmeetings",
+      },
+    ],
+    signupCallout: announcementSignupCallout,
+  },
+  {
     id: "first-meeting-2026-12-30",
     title: "First Friends of Nampa Airport meeting: Wednesday, December 30",
     postedDate: "2026-12-07",
