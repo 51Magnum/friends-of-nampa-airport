@@ -306,7 +306,7 @@ describe("Braeburn Creek City Council hearing announcement", () => {
     expect(copy).toMatch(/6:00 p\.m\. MST/);
     expect(copy).toMatch(/12:00 noon/);
     expect(copy).toMatch(/continuance/);
-    expect(copy).toMatch(/December 30/);
+    expect(copy).not.toMatch(/this Wednesday, December 30/);
     expect(copy).toMatch(/Airport Specific Area Plan \(ASAP\)/);
     expect(
       item?.sources.some((source) => source.href === "/documents"),

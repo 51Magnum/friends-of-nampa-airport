@@ -101,7 +101,6 @@ export const siteAnnouncements: SiteAnnouncement[] = [
     closingParagraphs: [
       "How to attend: come to the Council Chambers at Nampa City Hall, 411 3rd Street South, for the public hearings, which begin at 6:00 p.m. MST. Once the agenda is posted, you can sign up to speak in person with the microphone button on the city’s Public Meetings portal. Speakers are typically limited to three minutes. The meeting is also livestreamed on the city’s YouTube channel.",
       "How to comment in writing: the city’s Public Comment page says written comments for City Council can be submitted from the Public Meetings portal by clicking the comment bubble next to the meeting agenda, once the agenda has been posted, and that comments are accepted until 12:00 noon on the day of the meeting. Please name Braeburn Creek and the file numbers ANN-00371-2026 and SPP-00184-2026, and say in your own words why airport compatibility matters to you. Questions about public comment can go to the City Clerk’s Office at (208) 468-5415.",
-      `Our first Friends of Nampa Airport meeting is this Wednesday, December 30, at 7:00 p.m. MST at the AvCenter, 103 Municipal Dr., Nampa, ID 83687. Braeburn Creek is one of the topics, and we will talk about how to prepare for January 4. Space is limited, so please RSVP to ${siteConfig.contactEmail} and let us know how many people will be coming with you.`,
     ],
     sources: [
       {
