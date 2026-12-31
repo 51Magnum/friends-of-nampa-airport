@@ -156,6 +156,18 @@ export const officialDocuments: OfficialDocument[] = [
     relatedWatchItemIds: ["braeburn-creek"],
   },
   {
+    id: "braeburn-adsb-flight-tracks-2025-10-18",
+    title: "ADS-B flight tracks over Braeburn Creek (Oct. 18, 2025)",
+    date: "2026-09-29",
+    from: "City of Nampa P&Z staff report, Sept. 29, 2026, Exhibit A-1, p. 67",
+    href: "/docs/braeburn-adsb-flight-tracks-2025-10-18.pdf",
+    topic: "Braeburn Creek",
+    summary:
+      "Shows a single day's sample of actual flight tracks over the proposed site.",
+    kind: "report",
+    relatedWatchItemIds: ["braeburn-creek"],
+  },
+  {
     id: "airport-commission-2026-07-13-minutes",
     title: "Airport Commission minutes (July 13, 2026)",
     date: "2026-07-13",

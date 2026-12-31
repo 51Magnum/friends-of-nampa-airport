@@ -56,6 +56,7 @@ describe("officialDocuments", () => {
       "faa-helena-braeburn-2026-10-16",
       "itd-aeronautics-braeburn-2026-10-15",
       "aopa-braeburn-2026-10-01",
+      "braeburn-adsb-flight-tracks-2025-10-18",
     ]);
     expect(documentsNewestFirst().map((doc) => doc.id)).toEqual([
       "itd-aeronautics-crosscreek-2026-11-20",
@@ -65,6 +66,7 @@ describe("officialDocuments", () => {
       "faa-helena-braeburn-2026-10-16",
       "itd-aeronautics-braeburn-2026-10-15",
       "aopa-braeburn-2026-10-01",
+      "braeburn-adsb-flight-tracks-2025-10-18",
       "airport-commission-2026-07-13-minutes",
       "faa-pearland-dd-2026-06-22",
       "airport-commission-2026-05-11-minutes",
