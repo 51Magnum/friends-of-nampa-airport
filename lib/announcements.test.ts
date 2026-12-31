@@ -152,7 +152,9 @@ describe("announcement archive rules", () => {
 });
 
 const announcementsBeforeBraeburnPush = siteAnnouncements.filter(
-  (item) => item.id !== "braeburn-creek-council-2027-01-04",
+  (item) =>
+    item.id !== "braeburn-creek-council-2027-01-04" &&
+    item.id !== "first-meeting-recap-2026-12-31",
 );
 
 describe("site announcements on November 21, 2026", () => {
@@ -281,7 +283,9 @@ describe("updated announcements", () => {
 describe("Braeburn Creek City Council hearing announcement", () => {
   it("puts the Jan. 4 Braeburn Creek hearing at the top on December 27 and keeps it through the hearing", () => {
     const ids = currentAnnouncements(
-      siteAnnouncements,
+      siteAnnouncements.filter(
+        (item) => item.id !== "first-meeting-recap-2026-12-31",
+      ),
       new Date("2026-12-27T14:30:00Z"),
     ).map((i) => i.id);
     expect(ids[0]).toBe("braeburn-creek-council-2027-01-04");
@@ -321,5 +325,28 @@ describe("Braeburn Creek City Council hearing announcement", () => {
       "airport-commission-2027-01-11",
       "airport-commission-2027-02-08",
     ]);
+  });
+});
+
+describe("first meeting recap", () => {
+  it("shows the Dec. 31 recap first and automatically archives the Dec. 30 meeting notice", () => {
+    const now = atDenver("2026-12-31T11:00:00");
+    const current = currentAnnouncements(siteAnnouncements, now);
+    expect(current[0]?.id).toBe("first-meeting-recap-2026-12-31");
+    expect(current[0]?.postedDate).toBe("2026-12-31");
+    expect(current[1]?.id).toBe("braeburn-creek-council-2027-01-04");
+    expect(current.map((item) => item.id)).not.toContain(
+      "first-meeting-2026-12-30",
+    );
+    expect(archivedAnnouncementIds(siteAnnouncements, now)).toContain(
+      "first-meeting-2026-12-30",
+    );
+    const recap = current[0];
+    expect(recap.sources.map((source) => source.href)).toEqual([
+      "/documents#documents-braeburn-creek",
+      "/docs/braeburn-adsb-flight-tracks-2025-10-18.pdf",
+      "/#braeburn-creek-council-2027-01-04",
+    ]);
+    expect(announcementArchiveOn(recap)).toBe("2027-01-30");
   });
 });

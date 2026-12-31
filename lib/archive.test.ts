@@ -21,7 +21,10 @@ describe("archive entries", () => {
     ]);
     // The Dec. 27 Braeburn Creek item sorts by its Jan. 4 hearing date, so in this
     // historical snapshot it takes a homepage slot and pushes the EPA item to overflow.
+    // The Dec. 31 recap also takes a homepage slot in this snapshot, so the
+    // Nov. 21 thank-you item moves to overflow along with the EPA item.
     expect(overflowAnnouncementEntries(now).map((entry) => entry.id)).toEqual([
+      "aaron-bear-thanks",
       "epa-settlement-comment",
     ]);
     expect(archivedAnchorIds(now)).toEqual(

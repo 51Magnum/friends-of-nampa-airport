@@ -52,6 +52,8 @@ export type SiteAnnouncement = {
   expires?: string;
   /** If true, the item stays in the current list (and still counts toward the cap). */
   pinned?: boolean;
+  /** Inclusive last date to show this item at the top; normal archiving still applies. */
+  featuredThrough?: string;
 };
 
 /**
@@ -60,6 +62,27 @@ export type SiteAnnouncement = {
  * meetings, expires or pinned to override the default archive rules.
  */
 export const siteAnnouncements: SiteAnnouncement[] = [
+  {
+    id: "first-meeting-recap-2026-12-31",
+    title: "Thank you for a great first meeting",
+    postedDate: "2026-12-31",
+    featuredThrough: "2027-01-04",
+    text: "Thank you to everyone who joined the first Friends of Nampa Airport meeting on Wednesday, Dec. 30, at the AvCenter, where we discussed our goals: being a helpful partner to the City of Nampa and the Airport Commission, not a thorn in their side, and educating the community. We also discussed the proposed Braeburn Creek development and our plan to have a booth at the Warhawk Air Museum’s Warbird Roundup on Aug. 28–29, 2027. The ADS-B flight track map that attendees asked for is now available on our Documents page. Next is the City Council hearing on Monday, Jan. 4, where public hearings begin at 6:00 p.m. MST, and we hope everyone will come even if they won’t be speaking.",
+    sources: [
+      {
+        label: "Documents page",
+        href: "/documents#documents-braeburn-creek",
+      },
+      {
+        label: "ADS-B flight track map",
+        href: "/docs/braeburn-adsb-flight-tracks-2025-10-18.pdf",
+      },
+      {
+        label: "Details for the Jan. 4 City Council hearing",
+        href: "/#braeburn-creek-council-2027-01-04",
+      },
+    ],
+  },
   {
     id: "braeburn-creek-council-2027-01-04",
     title:
@@ -246,10 +269,17 @@ export function compareAnnouncementsNewestFirst(
 
 function sortCurrentAnnouncements(
   items: SiteAnnouncement[],
+  now: Date,
 ): SiteAnnouncement[] {
+  const today = denverDateString(now);
+  const featured = (item: SiteAnnouncement) =>
+    Boolean(item.featuredThrough && today >= item.postedDate && today <= item.featuredThrough);
   return items.slice().sort((a, b) => {
     if (Boolean(a.pinned) !== Boolean(b.pinned)) {
       return a.pinned ? -1 : 1;
+    }
+    if (featured(a) !== featured(b)) {
+      return featured(a) ? -1 : 1;
     }
     return compareAnnouncementsNewestFirst(a, b);
   });
@@ -262,6 +292,7 @@ export function currentAnnouncements(
 ): SiteAnnouncement[] {
   return sortCurrentAnnouncements(
     items.filter((item) => isCurrentAnnouncement(item, now)),
+    now,
   ).slice(0, limit);
 }
 
@@ -273,6 +304,7 @@ export function overflowCurrentAnnouncements(
 ): SiteAnnouncement[] {
   return sortCurrentAnnouncements(
     items.filter((item) => isCurrentAnnouncement(item, now)),
+    now,
   ).slice(limit);
 }
 
