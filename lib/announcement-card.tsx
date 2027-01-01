@@ -1,5 +1,6 @@
 import type { SiteAnnouncement } from "./announcements";
 import { SourceLinks } from "./source-links";
+import { InlineLinks } from "./inline-links";
 
 export function AnnouncementCard({
   announcement,
@@ -22,7 +23,7 @@ export function AnnouncementCard({
       {announcement.paragraphs
         ? announcement.paragraphs.map((paragraph) => (
             <p key={paragraph} className="leading-7 text-muted">
-              {paragraph}
+              <InlineLinks text={paragraph} links={announcement.inlineLinks} />
             </p>
           ))
         : null}
@@ -37,7 +38,7 @@ export function AnnouncementCard({
       {announcement.closingParagraphs
         ? announcement.closingParagraphs.map((paragraph) => (
             <p key={paragraph} className="leading-7 text-muted">
-              {paragraph}
+              <InlineLinks text={paragraph} links={announcement.inlineLinks} />
             </p>
           ))
         : null}

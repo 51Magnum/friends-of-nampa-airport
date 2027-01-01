@@ -1,3 +1,5 @@
+import type { InlineLink } from "./inline-links";
+
 export type WatchingSource = {
   label: string;
   href: string;
@@ -12,6 +14,7 @@ export type WatchingItem = {
   nextDate?: string;
   nextDateLabel?: string;
   howToWeighIn?: string;
+  inlineLinks?: readonly InlineLink[];
   note?: string;
   /** Optional official-letter summary. Do not link a hosted PDF until approved. */
   letter?: {
@@ -41,7 +44,17 @@ export const watchingItems: WatchingItem[] = [
     nextDateLabel:
       "Next: Monday, Jan. 4, 2027, 6:00 p.m. MST, Council Chambers, City Hall",
     howToWeighIn:
-      "Public hearings begin at 6:00 p.m. MST on January 4 in the Council Chambers at Nampa City Hall, 411 3rd Street South. Written comments can be submitted from the city’s Public Meetings portal with the comment bubble next to the meeting agenda, once the agenda is posted, until 12:00 noon on the day of the meeting. If the hearing is continued, showing up and commenting still puts community concerns on the official record.",
+      "City staff are asking the Council to continue Braeburn Creek to February 1, 2027, according to the January 4 City Council agenda. The Council will decide on Monday, January 4, when Braeburn Creek is the first public hearing at 6:00 p.m. MST. Please still come: if the Council does not grant the continuance, the hearing could proceed that night; if it is continued, you can likely head home in about 15 minutes. The hearing is in the Council Chambers at Nampa City Hall, 411 3rd Street South. Speaker sign-up is open now on the city’s Public Meetings portal, and you can also sign up at the kiosk at City Hall. Speakers usually get 3 minutes. Written public comments on the city’s Public Meetings portal are currently turned off for the January 4 meeting. If you have questions, contact the City Clerk at (208) 468-5415.",
+    inlineLinks: [
+      {
+        text: "January 4 City Council agenda",
+        href: "https://nampa.primegov.com/Public/CompiledDocument?meetingTemplateId=10454&compileOutputType=1",
+      },
+      {
+        text: "city’s Public Meetings portal",
+        href: "https://nampa.primegov.com/public/portal",
+      },
+    ],
     note: "The FAA, Idaho Transportation Department Division of Aeronautics, AOPA, and the Idaho Aviation Association have submitted letters on airport compatibility.",
     sources: [
       {

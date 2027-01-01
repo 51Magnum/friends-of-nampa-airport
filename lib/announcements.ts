@@ -7,6 +7,7 @@ import {
   type CitationLink,
 } from "./site-config";
 import { addCalendarDays, denverDateString } from "./dates";
+import type { InlineLink } from "./inline-links";
 
 /** Undated general announcements move to the archive this many days after postedDate. */
 export const ANNOUNCEMENT_ARCHIVE_DAYS = 30;
@@ -35,6 +36,8 @@ export type SiteAnnouncement = {
   /** Inclusive end date for a multi-day meeting, YYYY-MM-DD. */
   eventEndDate?: string;
   paragraphs?: readonly string[];
+  /** Links rendered inline wherever the matching text appears in a paragraph. */
+  inlineLinks?: readonly InlineLink[];
   /** Optional position statement, shown after the main paragraphs. */
   stand?: {
     label: string;
@@ -66,7 +69,7 @@ export const siteAnnouncements: SiteAnnouncement[] = [
     id: "first-meeting-recap-2026-12-31",
     title: "Thank you for a great first meeting",
     postedDate: "2026-12-31",
-    featuredThrough: "2027-01-04",
+    featuredThrough: "2026-12-31",
     text: "Thank you to everyone who joined the first Friends of Nampa Airport meeting on Wednesday, Dec. 30, at the AvCenter, where we discussed our goals: being a helpful partner to the City of Nampa and the Airport Commission, not a thorn in their side, and educating the community. We also discussed the proposed Braeburn Creek development and our plan to have a booth at the Warhawk Air Museum’s Warbird Roundup on Aug. 28–29, 2027. The ADS-B flight track map that attendees asked for is now available on our Documents page. Next is the City Council hearing on Monday, Jan. 4, where public hearings begin at 6:00 p.m. MST, and we hope everyone will come even if they won’t be speaking.",
     sources: [
       {
@@ -88,19 +91,30 @@ export const siteAnnouncements: SiteAnnouncement[] = [
     title:
       "Braeburn Creek goes to City Council on Monday, January 4: please show up and comment",
     postedDate: "2026-12-27",
+    updatedDate: "2027-01-01",
     eventDate: "2027-01-04",
     paragraphs: [
       "The Nampa City Council is scheduled to hold a public hearing on Monday, January 4, 2027, on Braeburn Creek (ANN-00371-2026 and SPP-00184-2026), a proposal to annex and develop 487 single-family homes on about 138 acres at 0 Amity Avenue and 324 S. Happy Valley Road, near Nampa Municipal Airport. The Council hearing was continued from November 2, 2026, at the applicant’s request. The city’s list of upcoming public hearings shows the January 4 hearing. The Council meeting starts at 5:00 p.m. MST, and public hearings begin at 6:00 p.m. MST, in the Council Chambers at Nampa City Hall, 411 3rd Street South.",
       "Why it matters: the site is near the airport, and the Idaho Transportation Department Division of Aeronautics wrote that it lies underneath the flight path for aircraft landing on Runway 29. FAA Grant Assurance 21 asks the city, as the airport’s sponsor, to restrict land near the airport to uses compatible with normal airport operations. The FAA, ITD Aeronautics, AOPA, and the Idaho Aviation Association have all submitted letters about airport compatibility for this project, and they are posted on our documents page.",
-      "We have heard that the applicant might ask for another continuance. The city has not posted any continuance, and the January 4 agenda is not out yet; regular Council agendas are typically posted by 5:00 p.m. on the Thursday before the meeting. Even if the hearing is continued, showing up and submitting written comments puts community concerns about airport compatibility on the official record.",
+      "City staff are asking the Council to continue Braeburn Creek to February 1, 2027, according to the January 4 City Council agenda. The Council will decide on Monday, January 4, when Braeburn Creek is the first public hearing at 6:00 p.m. MST. Please still come: a full room shows the Council the community is paying attention, and if the Council does not grant the continuance, the hearing could proceed that night. If it is continued, you can likely head home in about 15 minutes.",
+    ],
+    inlineLinks: [
+      {
+        text: "January 4 City Council agenda",
+        href: "https://nampa.primegov.com/Public/CompiledDocument?meetingTemplateId=10454&compileOutputType=1",
+      },
+      {
+        text: "city’s Public Meetings portal",
+        href: "https://nampa.primegov.com/public/portal",
+      },
     ],
     stand: {
       label: "Where FoNA stands",
       text: "Friends of Nampa Airport supports growth that works with the airport, and we oppose land development that is not compatible with the Airport Specific Area Plan (ASAP).",
     },
     closingParagraphs: [
-      "How to attend: come to the Council Chambers at Nampa City Hall, 411 3rd Street South, for the public hearings, which begin at 6:00 p.m. MST. Once the agenda is posted, you can sign up to speak in person with the microphone button on the city’s Public Meetings portal. Speakers are typically limited to three minutes. The meeting is also livestreamed on the city’s YouTube channel.",
-      "How to comment in writing: the city’s Public Comment page says written comments for City Council can be submitted from the Public Meetings portal by clicking the comment bubble next to the meeting agenda, once the agenda has been posted, and that comments are accepted until 12:00 noon on the day of the meeting. Please name Braeburn Creek and the file numbers ANN-00371-2026 and SPP-00184-2026, and say in your own words why airport compatibility matters to you. Questions about public comment can go to the City Clerk’s Office at (208) 468-5415.",
+      "How to attend: come to the Council Chambers at Nampa City Hall, 411 3rd Street South, for the public hearings, which begin at 6:00 p.m. MST. Speaker sign-up is open now on the city’s Public Meetings portal, and you can also sign up at the kiosk at City Hall. Speakers usually get 3 minutes. The meeting is also livestreamed on the city’s YouTube channel.",
+      "Written public comments on the city’s Public Meetings portal are currently turned off for the January 4 meeting. If you have questions, contact the City Clerk at (208) 468-5415.",
     ],
     sources: [
       {
@@ -108,7 +122,7 @@ export const siteAnnouncements: SiteAnnouncement[] = [
         href: "https://www.cityofnampa.us/1433/Upcoming-Public-Hearings",
       },
       {
-        label: "City Public Meetings portal (sign up to speak or comment)",
+        label: "City Public Meetings portal (sign up to speak)",
         href: "https://nampa.primegov.com/public/portal",
       },
       {

@@ -126,7 +126,7 @@ export const upcomingEvents: UpcomingEvent[] = [
     location: "Council Chambers, City Hall, 411 Third Street South",
     href: "https://www.cityofnampa.us/1433/Upcoming-Public-Hearings",
     sourceLabel: "City public hearings",
-    note: "Public hearing on ANN-00371-2026 and SPP-00184-2026, continued from November 2, 2026, at the applicant’s request. Council meets at 5:00 p.m.; public hearings begin at 6:00 p.m. Written comments via the Public Meetings portal until 12:00 noon on the day of the meeting.",
+    note: "Public hearing on ANN-00371-2026 and SPP-00184-2026, continued from November 2, 2026, at the applicant’s request. Council meets at 5:00 p.m.; public hearings begin at 6:00 p.m. City staff are asking the Council to continue Braeburn Creek to February 1, 2027; the Council will decide on January 4. Please still come. Written public comments on the city’s Public Meetings portal are currently turned off for the January 4 meeting. If you have questions, contact the City Clerk at (208) 468-5415.",
   },
   {
     id: "airport-commission-2027-01-11",

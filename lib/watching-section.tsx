@@ -4,6 +4,7 @@ import {
   formatDocumentDate,
 } from "@/lib/documents";
 import { watchingItems, type WatchingItem } from "@/lib/watching";
+import { InlineLinks, type InlineLink } from "@/lib/inline-links";
 
 function SourceLink({ href, children }: { href: string; children: string }) {
   return (
@@ -16,7 +17,13 @@ function SourceLink({ href, children }: { href: string; children: string }) {
   );
 }
 
-function HowToWeighIn({ text }: { text: string }) {
+function HowToWeighIn({
+  text,
+  links,
+}: {
+  text: string;
+  links?: readonly InlineLink[];
+}) {
   const parts = text.split(/(PZall@cityofnampa\.us)/);
   return (
     <p className="text-sm leading-6 text-muted">
@@ -30,7 +37,7 @@ function HowToWeighIn({ text }: { text: string }) {
             {part}
           </a>
         ) : (
-          <span key={`${part}-${index}`}>{part}</span>
+          <span key={`${part}-${index}`}>{links ? <InlineLinks text={part} links={links} /> : part}</span>
         ),
       )}
     </p>
@@ -75,7 +82,7 @@ function WatchingCard({ item }: { item: WatchingItem }) {
           ) : null}
         </details>
       ) : null}
-      {item.howToWeighIn ? <HowToWeighIn text={item.howToWeighIn} /> : null}
+      {item.howToWeighIn ? <HowToWeighIn text={item.howToWeighIn} links={item.inlineLinks} /> : null}
       {documents.length > 0 ? (
         <p className="mt-2 text-sm leading-6 text-muted">
           Documents:{" "}

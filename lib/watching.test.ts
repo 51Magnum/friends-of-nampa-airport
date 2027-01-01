@@ -32,7 +32,10 @@ describe("watchingItems", () => {
     expect(item?.title).toBe("Braeburn Creek");
     expect(item?.status).toMatch(/January 4, 2027/);
     expect(item?.status).toMatch(/continued from November 2/i);
-    expect(item?.howToWeighIn).toMatch(/12:00 noon/);
+    expect(item?.howToWeighIn).toMatch(/continue Braeburn Creek to February 1, 2027/);
+    expect(item?.howToWeighIn).toMatch(/currently turned off for the January 4 meeting/);
+    expect(item?.howToWeighIn).toMatch(/\(208\) 468-5415/);
+    expect(item?.howToWeighIn).not.toMatch(/comment bubble/);
     expect(item?.status).toMatch(/applicant/);
     expect(item?.whyItMatters).toMatch(/487/);
     expect(item?.whyItMatters).toMatch(/138 acres/);

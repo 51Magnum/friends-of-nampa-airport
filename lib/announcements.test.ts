@@ -304,7 +304,14 @@ describe("Braeburn Creek City Council hearing announcement", () => {
     expect(copy).toMatch(/ANN-00371-2026/);
     expect(copy).toMatch(/SPP-00184-2026/);
     expect(copy).toMatch(/6:00 p\.m\. MST/);
-    expect(copy).toMatch(/12:00 noon/);
+    expect(copy).toMatch(/currently turned off for the January 4 meeting/);
+    expect(copy).toMatch(/\(208\) 468-5415/);
+    expect(copy).toMatch(/Speaker sign-up is open now/);
+    expect(copy).not.toMatch(/comment bubble|agenda is not out|once the agenda/i);
+    expect(item?.inlineLinks).toContainEqual({
+      text: "January 4 City Council agenda",
+      href: "https://nampa.primegov.com/Public/CompiledDocument?meetingTemplateId=10454&compileOutputType=1",
+    });
     expect(copy).toMatch(/continuance/);
     expect(copy).not.toMatch(/this Wednesday, December 30/);
     expect(copy).toMatch(/Airport Specific Area Plan \(ASAP\)/);
@@ -348,5 +355,25 @@ describe("first meeting recap", () => {
       "/#braeburn-creek-council-2027-01-04",
     ]);
     expect(announcementArchiveOn(recap)).toBe("2027-01-30");
+  });
+});
+
+describe("Braeburn Creek January 1 update", () => {
+  it("puts the updated hearing announcement first through January 4 and archives it afterward", () => {
+    for (const day of ["2027-01-01", "2027-01-02", "2027-01-03", "2027-01-04"]) {
+      const current = currentAnnouncements(
+        siteAnnouncements,
+        atDenver(`${day}T12:00:00`),
+      );
+      expect(current[0]?.id).toBe("braeburn-creek-council-2027-01-04");
+      expect(current[0]?.updatedDate).toBe("2027-01-01");
+      expect(current[1]?.id).toBe("first-meeting-recap-2026-12-31");
+    }
+    expect(
+      archivedAnnouncementIds(
+        siteAnnouncements,
+        atDenver("2027-01-05T00:00:00"),
+      ),
+    ).toContain("braeburn-creek-council-2027-01-04");
   });
 });
